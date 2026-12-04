@@ -1,0 +1,22 @@
+{
+  "name": "newsroom-floor",
+  "description": "Newsroom Floor's agent plugin, from DRM3 Labs Corp.",
+  "owner": {
+    "name": "DRM3 Labs Corp",
+    "url": "https://newsroomfloor.com"
+  },
+  "plugins": [
+    {
+      "name": "newsroom-floor",
+      "source": "./",
+      "description": "Start and run your own AI-written newspaper on Newsroom Floor (newsroomfloor.com). Your AI assistant works as the paper's managing editor: a short briefing at the start of each session, every change shown as a before-and-after, and nothing published until you say so.",
+      "version": "0.7.2",
+      "author": {
+        "name": "DRM3 Labs Corp",
+        "url": "https://newsroomfloor.com"
+      },
+      "homepage": "https://newsroomfloor.com",
+      "license": "MIT"
+    }
+  ]
+}

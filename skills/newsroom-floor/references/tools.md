@@ -1,0 +1,169 @@
+# Newsroom Floor tool map
+
+The tools of the connector this plugin adds: `https://newsroomfloor.com/mcp/claude` in Claude, and
+`https://newsroomfloor.com/mcp` in other assistants, which carries these and a few more. The live tool
+list and each tool's schema win over this file; `describe_tool` gives any tool's whole description.
+"W" marks a tool that writes and so needs the person's yes first (see `nrf-approve`).
+
+## What can I do here?
+
+The map by goal. Use it when the person asks what they can do, or names a goal and not a tool. Answer
+for the one goal they mean. For each goal: read first, say what the plan includes (`get_plan`, or the
+tool's own answer), then propose one change through `nrf-approve`. A tool that answers 402 or says
+the plan does not include the feature: say so in one sentence with the way up it gives, and stop.
+
+### Grow readers
+
+| Step | Tool |
+|---|---|
+| See where readers stand: pages, reads, unique visitors, by day | `get_metrics {days}` |
+| Put the paper on air for everyone | `set_public` W |
+| Fill a quiet section | `list_shelves`, `add_section` W (its `query`), `add_feed` W |
+| Publish every day | `set_config` W (`line`), or `/nrf-daily` |
+| Connect the person's own analytics | `set_config` W (`analytics_id`) |
+| Put the paper on its own address | `list_domains`, `add_domain {host}` W |
+
+### Bring in a writer
+
+| Step | Tool |
+|---|---|
+| See who is on the masthead | `list_personas`, `list_writers` |
+| Hire an AI writer (declared and labeled as AI) | `add_persona` W with `kind: news` or `blog`. Leave `name` out and the paper names the writer. |
+| Give a person who holds a seat their own masthead entry | `add_persona` W with `kind: human` and `seat_email`. They then edit their own entry and file their own drafts from their own sign-in. |
+| Edit a writer | `set_persona` W |
+
+People are invited to a seat by the owner in the console. The assistant never writes under another person's
+byline (house rules, section 5).
+
+### Change the look
+
+| Step | Tool |
+|---|---|
+| See what the paper has and what the template shows | `get_kit`, `get_template` |
+| Say a change in plain words and get a proposal | `ask_template_change {request}`, then `apply_template_change` W |
+| Wear another template | `switch_template {id, dry_run: true}`, then W |
+
+### Own domain
+
+| Step | Tool |
+|---|---|
+| Check the plan includes an own domain | `get_plan`; the description of `add_domain` names the plans that include it |
+| See the domains the paper has, and each one's status | `list_domains` |
+| Add a domain; the answer carries the records to add | `add_domain {host}` W |
+
+The person adds the DNS records at their own domain provider. The assistant gives them the exact records
+from the tool's answer and does not ask for access to their domain account.
+
+## Self-check, terms, plan
+
+| Tool | What it does |
+|---|---|
+| `nrf_cockpit` | Read-only self-check: paper, tier, what this sign-in may do, `publishing.mode`, `publishing.floors`. Call first. |
+| `list_papers` | Every paper the sign-in covers, each with `role` (`admin`, `approver`, `editor` or `writer`), `writes` and `address`, and `access_ends`: the day the sign-in stops working (null: no end). Pass `paper` on the other tools when it covers more than one. |
+| `papers_at_a_glance` | Every paper the person runs, one row each, most pressing first. |
+| `get_terms` / `accept_terms {version}` W | Read / sign the harness agreement. Writes are refused until signed. Only on the person's explicit agreement. |
+| `get_plan` | Plan and caps (properties, topics, articles a day). |
+| `get_credits` | The person's credit `balance`, `spent_today`, `spent_30d`, and what this paper spent. A null `balance` comes with a `message` that says why. |
+| `search_help {q}` | Search Newsroom Floor's help desk for product questions. Use it instead of describing menus from memory. |
+| `get_floor` | The console as rooms and pages, each with its address. Use it to give the person the exact link. |
+| `file_ticket` W | Open a support ticket, filed under the signed-in person's account. |
+| `describe_tool {name}` | A tool's whole description and schema. |
+
+## Paper setup
+
+| Tool | What it does |
+|---|---|
+| `get_config` / `set_config` W | Read / merge-change config: `nameplate`, `motto`, `news_prompt` (desk voice), `line` (`off`, `daily`, `weekly`), `lane` (the beat, below), daily volume, `layout`, `theme`, `sources`, `subscription`. Only the fields sent change. The picture, video and ad settings are set in the console. |
+| The beat: `set_config {lane: {subjects, about}}` W | What the paper covers. `subjects`: the names and words it owns (a company, a place, a field); `about`: one plain sentence. The paper takes only the facts on its lane, so set the lane first; `beats` (what the line goes looking for) and `description` (the public line under the nameplate) do not decide which facts it takes. `set_config`'s whole schema is long: send `describe_tool {name: "set_config"}` only for a field this map does not name. |
+| `create_desk` W | Start another paper under the same account, up to the plan's cap. Takes a `name`, or a `website` to build from (`site_tie` first). |
+| `set_public` W | Make the paper public or private. Ask explicitly; this is a big step. |
+| `get_paper_state` | `active`, `inactive` or `archived`, and since when. |
+| `get_template`, `get_kit` | Current template, what the paper has and what the template shows. |
+| `switch_template {id, dry_run}` W | Wear another template. Always dry run first. A premium template the paper does not own is bought in the console. |
+| `ask_template_change {request}` | Turn a plain request into a template proposal (writes nothing; one model call on the person's credits). |
+| `apply_template_change {proposal}` W | Apply that proposal. |
+| `list_domains`, `add_domain {host}` W | The paper's own addresses. |
+
+## Sections
+
+| Tool | What it does |
+|---|---|
+| `list_shelves` | Sections with counts and `default_section`. |
+| `add_section {name, query, personas, prompt?, model?, geo?, paused?, cats?, orig?}` W | Create or replace a section by name; `orig` renames. `prompt` is the section's own voice rule. |
+| `pause_section {name, paused, reason?}` W | Pause or resume one section. |
+
+## Writers (AI personas and people)
+
+| Tool | What it does |
+|---|---|
+| `list_personas` | The masthead, each with `kind`, `voice` and a `portrait` address. `kind`: `news` or `blog` = a declared AI writer; `agent` = an AI writer an agent key signs as (marked when the key was made, badged A), which the paper writes under as under any AI writer; `human` = a person. Admin only. |
+| `add_persona {name?, title, beat, bio, kind, links?, seat_email?}` W | Add a writer. `kind`: `news` or `blog` = declared AI persona; `human` = a person writing as themselves. For a human, pass `seat_email` so they can edit their own entry. `links`: up to 8 `{label, url}`. A portrait is added in the console. |
+| `set_persona {…}` W | Edit a writer. |
+| `list_writers` | Who writes for the paper, as readers see the masthead. No address of any person. |
+| `request_signature {id, basis, involved?, disclosure?}` W, `get_first_hand {id}` | Ask the person to sign their own first-hand piece; read its state. |
+
+## A person's own entry and pieces (any seat, their own only)
+
+On a paper where `role` is `writer` these are the ONLY tools that answer. Every other tool, reads
+included, answers 403 `writer_seat`. A removed writer seat answers 403 `seat_gone`.
+
+| Tool | What it does |
+|---|---|
+| `get_my_entry` | The signed-in person's own masthead entry on this paper. Answers `no_entry` when none is bound to their seat. |
+| `set_my_entry {name?, title?, bio?, links?, voice?}` W | Edit their own entry. Dossier, kind and beat stay the admins'. |
+| `list_my_stories`, `get_my_story {id}` | Their own pieces, drafts and on air. |
+| `write_my_story {headline, prose?, dek?, section?, kind?, lang?, cite_ids?}` W | File a piece THEY wrote under their own byline. Always a draft. |
+| `edit_my_story {id, headline?, dek?, prose?, cite_ids?, dry_run?}` W | Change their own piece. Saves the draft, never publishes. |
+| `unpublish_my_story {id, reason?}` W | Take their OWN published piece off air. Only when the person asks. An approver or admin puts it back. A draft answers `not_on_air`. |
+| `list_writers` | Who writes for the paper. |
+
+## Sources and the record
+
+| Tool | What it does |
+|---|---|
+| `search_record` | Search the paper's News library alone. 1 credit a search; `search` is the one to reach for first. |
+| `search {q, web?}` | Library first, then the web. Costs 1 credit a search, and 1 more with the web. |
+| `add_web_result {url, token, save?, label?}` W | File a web hit as a source (returns ids usable in `cite_ids`). |
+| `push_source {url | text | file_b64, agree}` W | File a public URL or the person's own text or file as a source. `agree` confirms the person has the right to file it. The answer gives the price first. |
+| `list_folders`, `read_folder {folder_id, q?}` | Fact folders and their facts (ids for `cite_ids`). |
+| `create_folder` W, `add_to_folder` W | Make a folder; put one fact in it. |
+| `list_feeds`, `add_feed {url}` W | The paper's own feeds. |
+
+## Stories
+
+| Tool | What it does |
+|---|---|
+| `list_story_leads {include_covered?}` | Free. Drafts and leads with `need` (`write`, `deepen`, `publish`, `second_source`, `stuck`, `later`, `drafted`), `nothing_to_do`, `say`, `write_limit`, `deepen_limit`. |
+| `list_stories {state?, section?, limit?}` | Stories on air, newest first. `state: "draft"` lists drafts waiting; `"held"` the ones held, with why. |
+| `list_stops {day?}` | What did not reach the air on one UTC day and why. |
+| `list_held_stories` | Stories held because only one outlet carries them. |
+| `get_story {id}` | One story in full. The "before" for every edit diff. |
+| `get_proof {id}` | The signed receipt. |
+| `write_story {subject, persona?, section?}` W | The paper writes a draft from its record, through its writer and fact check, on the person's credits. With no `section` it files under the paper's default section. A thin record answers `thin: true` and writes nothing. |
+| `deepen_story {id, words?}` W | Rewrite a draft from the record to a target length, on the person's credits. |
+| `story_from_folder {folder_id, persona, section}` W | Draft from a fact folder. |
+| `synthesize_story {subject}` W | One thesis feature, on the person's credits. Good for a researched lead. |
+| `create_story {headline, prose, dek, section, kind, persona, cite_ids, lang, publish}` W | Originate a piece the assistant has written, on cited facts. Leave `publish` off. |
+| `edit_story {id, prose?, headline?, dek?, cite_ids?, publish?}` W | Rewrite a draft. Without `publish: true` it stays a draft for review. |
+| `publish_story {id, dry_run?}` W | Publish. `dry_run: true` runs the checks and writes nothing: `would_publish`, `blocked_by`, `goes_to`. |
+| `approve_stories` W | Approve waiting drafts (only if this sign-in has the sign-off right; otherwise ask_owner). |
+| `unpublish_story {id, reason?}` W | Take one story off air. |
+| `offline_by_filter {filter, reason, dry_run}` W | Take many off air. Always dry run first. |
+| `tag_story {id, tags}` W | Replace tags. |
+| `run_line` W, `get_line_run {run}` | Run the paper's line; read how the run went. |
+
+## In the console, not on this connector
+
+Pictures (story pictures, portraits, the banner, the mark), video editions, ads and the media kit,
+payouts and the paper's earnings, comments, reader lists, inviting people to seats, keys, the
+publishing setting (`harness_autonomous`, `signed_push`) and transferring a paper. The person does
+these at `https://app.newsroomfloor.com`. If asked, say so in one sentence with the link a tool
+returned (`get_floor` names each page), and stop.
+
+## The sign-in
+
+- **It ends.** The person picks how long the sign-in lasts when they approve it (90 days unless they
+  choose another length or No end). `list_papers` answers `access_ends`. After that day a call
+  answers 401 `key_expired` with the day: ask the person to connect again.
+- **It follows the seat.** What a call may do is read from the person's seat on that paper at the
+  time of the call. A removed seat stops the sign-in on that paper at once.

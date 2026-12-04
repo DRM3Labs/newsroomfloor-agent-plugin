@@ -1,0 +1,20 @@
+{
+  "name": "newsroom-floor",
+  "interface": {
+    "displayName": "Newsroom Floor"
+  },
+  "plugins": [
+    {
+      "name": "newsroom-floor",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

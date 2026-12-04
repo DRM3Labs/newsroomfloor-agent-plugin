@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "newsroom-floor",
+  "version": "0.7.2",
+  "description": "Start and run your own AI-written newspaper on Newsroom Floor (newsroomfloor.com). Your AI assistant works as the paper's managing editor: a short briefing at the start of each session, every change shown as a before-and-after, and nothing published until you say so.",
+  "author": {
+    "name": "DRM3 Labs Corp",
+    "url": "https://newsroomfloor.com"
+  },
+  "homepage": "https://newsroomfloor.com",
+  "repository": "https://github.com/DRM3Labs/newsroomfloor-agent-plugin",
+  "license": "MIT",
+  "keywords": [
+    "newspaper",
+    "newsroom",
+    "publishing",
+    "editorial",
+    "newsroom-floor"
+  ]
+}

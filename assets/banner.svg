@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 320" role="img" aria-label="Newsroom Floor, the agent plugin">
+<rect width="1280" height="320" fill="#0b0d12"/>
+<rect x="0" y="0" width="1280" height="6" fill="#f2b01a"/>
+<g transform="translate(96 88) scale(4.5)">
+<rect x="1.5" y="1.5" width="29" height="29" stroke="#e8ebf1" stroke-width="3" fill="none"/>
+<rect x="5" y="6" width="22" height="2.6" fill="#e8ebf1"/>
+<rect x="5" y="10" width="22" height="1" fill="#e8ebf1" opacity=".55"/>
+<path d="M7 26V14h2.6l4.6 7.4V14H17v12h-2.6l-4.6-7.3V26H7Z" fill="#e8ebf1"/>
+<path d="M19 26V14h6.6v2.3H21.6v2.6h3.6v2.3h-3.6V26H19Z" fill="#e8ebf1"/>
+<rect x="5" y="23.4" width="1.6" height="2.6" fill="#f2b01a"/>
+</g>
+<text x="296" y="158" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="76" fill="#e8ebf1">Newsroom Floor</text>
+<rect x="298" y="184" width="88" height="4" fill="#f2b01a"/>
+<text x="298" y="232" font-family="Helvetica, Arial, sans-serif" font-size="30" fill="#c7cdd8">For your AI assistant. Start and run your own paper in plain language.</text>
+</svg>

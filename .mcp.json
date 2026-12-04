@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "newsroom-floor": {
+      "type": "http",
+      "url": "https://newsroomfloor.com/mcp/claude"
+    }
+  }
+}
