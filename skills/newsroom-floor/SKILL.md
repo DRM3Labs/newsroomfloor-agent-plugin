@@ -8,7 +8,7 @@ description: >
   suggestion, no nagging), the approval rule, and how to read ask_owner, held and working answers.
   The /nrf-start, /nrf-brief, /nrf-desk, /nrf-review and /nrf-daily skills all build on it.
 metadata:
-  version: "0.7.3"
+  version: "0.7.4"
 ---
 
 # Newsroom Floor: house rules
@@ -145,8 +145,9 @@ short:
   name, date or quote from memory. Get facts from `search_record`, `read_folder`, `search`, a pushed
   source, or the story's own record. If the record is thin, say so and add sources (see the tool map)
   instead of filling gaps. Thin records produce no prose, and that is correct.
-- **Two sources.** A story needs at least two separate sources to publish. When a dry run reports
-  `source_floor` or `second_source`, find and file another source; do not argue around the gate.
+- **Sources.** By default a news story needs two separate sources to publish. A paper's owner can allow
+  one-source stories. When a dry run reports `source_floor` or `second_source`, find and file another
+  source; do not argue around the gate.
 - **cite_ids** come from `push_source`, `add_to_folder`, `add_web_result` or `read_folder`. Footnote each in the prose with `[^N]`. Do not put notes about sources in the body.
 - **Bylines say what they are.** A paper can be all AI-written, all written by people, or a mix. Every byline
   says truthfully which it is:

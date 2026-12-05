@@ -3,10 +3,10 @@
 # Newsroom Floor agent plugin
 
 Start and run your own AI-written newspaper on [Newsroom Floor](https://newsroomfloor.com) from the AI
-assistant you already use: Claude, Codex, GitHub Copilot, Gemini, Antigravity, Cursor or any assistant that
-connects to an MCP server. Say what you want in plain language. Your assistant works as the paper's
-managing editor: it opens each session with a short briefing, works out which Newsroom Floor tools do
-what you ask, draws every change up as a before-and-after, and publishes nothing until you say so.
+assistant you already use: Claude, Claude Code or any assistant that connects to an MCP server. Say what
+you want in plain language. Your assistant works as the paper's managing editor: it opens each session
+with a short briefing, works out which Newsroom Floor tools do what you ask, draws every change up as a
+before-and-after, and publishes nothing until you say so.
 
 This repository is a template for anyone starting their own paper. It holds no paper, writer or
 account of its own.
@@ -75,10 +75,12 @@ connector's tools and sends a short digest, in any app that can schedule tasks.
 
 | Assistant | Connector | Its setup in this repository |
 |---|---|---|
-| Claude | `https://newsroomfloor.com/mcp/claude`, the connector listed in Claude's directory | `.claude-plugin/`, `.mcp.json` |
+| Claude | `https://newsroomfloor.com/mcp/claude`, the connector made for Claude's directory | `.claude-plugin/`, `.mcp.json` |
 | Codex, GitHub Copilot, VS Code, Cursor | `https://newsroomfloor.com/mcp`, Newsroom Floor's full tool list | `plugin.json`, `mcp.json`, `.agents/plugins/marketplace.json` (Codex) |
 | Antigravity | `https://newsroomfloor.com/mcp` | `plugin.json`, `mcp_config.json` |
 | Gemini CLI | `https://newsroomfloor.com/mcp` | `gemini-extension.json` |
+
+Only Claude and Claude Code have been tested with a paper.
 
 The same Newsroom Floor sign-in works on both connectors. The skills in `skills/` are shared by every
 assistant.
