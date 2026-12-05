@@ -8,7 +8,7 @@ description: >
   the port strike across three sections", "research the water rate hike and make it the lead",
   "add a sports section", "make the front page darker".
 metadata:
-  version: "0.7.2"
+  version: "0.7.3"
 ---
 
 # Run the desk

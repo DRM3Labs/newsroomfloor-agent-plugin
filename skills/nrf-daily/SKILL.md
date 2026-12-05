@@ -6,7 +6,7 @@ description: >
   now". It sets up (or runs once) a scheduled daily check that uses six Newsroom Floor tools and
   sends a short digest.
 metadata:
-  version: "0.7.2"
+  version: "0.7.3"
 ---
 
 # Daily run

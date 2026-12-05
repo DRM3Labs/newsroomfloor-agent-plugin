@@ -7,7 +7,7 @@ description: >
   "what should I do next" or "what can I do here". It is the managing editor's briefing: what waits
   for the person, what went on air in the last day, what is stuck, and at most one suggestion.
 metadata:
-  version: "0.7.2"
+  version: "0.7.3"
 ---
 
 # The managing editor's briefing

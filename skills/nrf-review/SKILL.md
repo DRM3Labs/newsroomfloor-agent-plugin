@@ -6,7 +6,7 @@ description: >
   "is this slop", "what should I fix". It reviews the whole paper, shows what is on air, what waits for
   approval and what changed, and proposes fixes for approval.
 metadata:
-  version: "0.7.2"
+  version: "0.7.3"
 ---
 
 # Review the paper

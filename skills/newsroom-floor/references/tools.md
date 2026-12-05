@@ -152,13 +152,14 @@ included, answers 403 `writer_seat`. A removed writer seat answers 403 `seat_gon
 | `tag_story {id, tags}` W | Replace tags. |
 | `run_line` W, `get_line_run {run}` | Run the paper's line; read how the run went. |
 
-## In the console, not on this connector
+## In the console, not on the `/mcp/claude` connector
 
 Pictures (story pictures, portraits, the banner, the mark), video editions, ads and the media kit,
 payouts and the paper's earnings, comments, reader lists, inviting people to seats, keys, the
 publishing setting (`harness_autonomous`, `signed_push`) and transferring a paper. The person does
 these at `https://app.newsroomfloor.com`. If asked, say so in one sentence with the link a tool
-returned (`get_floor` names each page), and stop.
+returned (`get_floor` names each page), and stop. On the full connector (`https://newsroomfloor.com/mcp`)
+some of these are tools: trust the tool list.
 
 ## The sign-in
 

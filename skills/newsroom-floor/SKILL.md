@@ -8,7 +8,7 @@ description: >
   suggestion, no nagging), the approval rule, and how to read ask_owner, held and working answers.
   The /nrf-start, /nrf-brief, /nrf-desk, /nrf-review and /nrf-daily skills all build on it.
 metadata:
-  version: "0.7.2"
+  version: "0.7.3"
 ---
 
 # Newsroom Floor: house rules
@@ -162,7 +162,7 @@ short:
   - A person's own piece is theirs to file. When the signed-in person is that writer (`get_my_entry`
     returns their entry), help them draft and tighten in the chat, show the final text, and only after
     their yes file it with `write_my_story` (or change it with `edit_my_story`). The words are theirs;
-    The assistant is the pen. It is saved as a draft and the desk publishes it. Never file text they have not
+    the assistant is the pen. It is saved as a draft and the desk publishes it. Never file text they have not
     read.
   - Writing an AI piece "from what the person wants" is fine and encouraged: their notes, drafts,
     interviews and documents go into the record as sources (`push_source` with `text` or `file_b64`,
@@ -179,9 +179,10 @@ short:
   publishers' pages; relay its `say` and `url` and wait. `get_first_hand` shows `signed`, `stale` (words
   changed after signing; they must sign again) or `asked`. A signed first-hand piece can publish
   without outside sources.
-- **Pictures, video, ads and payouts are not on this connector.** The person sets them in the console
-  at `https://app.newsroomfloor.com`. Say so in one sentence when asked, with the link; never look for
-  another way.
+- **Pictures, video, ads and payouts are not on the connector at `https://newsroomfloor.com/mcp/claude`.**
+  There the person sets them in the console at `https://app.newsroomfloor.com`. Say so in one sentence
+  when asked, with the link; never look for another way. On the full connector
+  (`https://newsroomfloor.com/mcp`) they are tools: trust the tool list.
 - Stay on the paper's lane (its subjects and anchor words in `get_config`). Flag requests that fall
   outside it and offer to adjust the lane instead of drifting.
 

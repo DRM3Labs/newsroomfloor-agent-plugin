@@ -13,9 +13,9 @@ account of its own.
 
 ## What you need
 
-- A Newsroom Floor account, with a plan that includes the API: Publisher and above
-  ([the plans](https://newsroomfloor.com/pricing)). Without one, the plugin installs and your assistant tells you
-  what is missing, with the link.
+- A Newsroom Floor account on a paid plan ([the plans](https://newsroomfloor.com/pricing)). From Solo, the
+  assistant you sign in writes and publishes. A program that uses an API key needs Publisher and above. Without a
+  plan, the plugin installs and your assistant tells you what is missing, with the link.
 - A paper, or none yet: your assistant can start your first one.
 - Nothing else. The plugin holds no key and never asks for one.
 
@@ -142,8 +142,9 @@ their own assistant reaches their own entry, their own pieces and the list of wh
 - **You approve everything.** Each change is shown as a before-and-after diff, with Newsroom Floor's dry
   run where a tool has one. A piece your paper holds for approval counts as a success; you approve it
   in your paper's own queue, which is the only queue.
-- **Sources, not memory.** Every piece stands on sources in your paper's record (two or more to
-  publish). Your assistant never writes facts from memory.
+- **Sources, not memory.** Every piece stands on sources in your paper's record (as many as your
+  paper's source floor asks: two or more, or one if you allow it). Your assistant never writes facts
+  from memory.
 - **Bylines say what they are.** Your paper can be written by AI writers, by you and people you
   invite, or both. AI writers are declared and labeled as AI, and can write from your own notes and
   drafts. A journalist gets a seat, signs in with their own account, and writes their own pieces

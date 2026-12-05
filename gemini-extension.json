@@ -1,6 +1,6 @@
 {
   "name": "newsroom-floor",
-  "version": "0.7.2",
+  "version": "0.7.3",
   "description": "Start and run your own AI-written newspaper on Newsroom Floor (newsroomfloor.com). Your AI assistant works as the paper's managing editor: a short briefing at the start of each session, every change shown as a before-and-after, and nothing published until you say so.",
   "mcpServers": {
     "newsroom-floor": {

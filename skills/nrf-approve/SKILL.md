@@ -7,7 +7,7 @@ description: >
   waiting", "publish it", "go ahead", "looks good", or asks to see a diff. It defines how changes are
   drawn up as before-and-after diffs and how approval works.
 metadata:
-  version: "0.7.2"
+  version: "0.7.3"
 ---
 
 # Approve: draw it up, show it, wait
