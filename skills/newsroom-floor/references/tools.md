@@ -17,7 +17,7 @@ the plan does not include the feature: say so in one sentence with the way up it
 | Step | Tool |
 |---|---|
 | See where readers stand: pages, reads, unique visitors, by day | `get_metrics {days}` |
-| Put the paper on air for everyone | `set_public` W |
+| Put the paper on air for everyone | `set_public` W (waits for a person's press) |
 | Fill a quiet section | `list_shelves`, `add_section` W (its `query`), `add_feed` W |
 | Publish every day | `set_config` W (`line`), or `/nrf-daily` |
 | Connect the person's own analytics | `set_config` W (`analytics_id`) |
@@ -73,10 +73,10 @@ from the tool's answer and does not ask for access to their domain account.
 
 | Tool | What it does |
 |---|---|
-| `get_config` / `set_config` W | Read / merge-change config: `nameplate`, `motto`, `news_prompt` (desk voice), `line` (`off`, `daily`, `weekly`), `lane` (the beat, below), daily volume, `layout`, `theme`, `sources`, `subscription`. Only the fields sent change. The picture, video and ad settings are set in the console. |
+| `get_config` / `set_config` W | Read / merge-change config: `nameplate`, `motto`, `news_prompt` (desk voice), `line` (`off`, `daily`, `weekly`), `lane` (the beat, below), daily volume, `layout`, `theme`, `sources`, `subscription`. Only the fields sent change. A change to `news_prompt`, `story_template`, `publish_policy: "auto"`, `approval_timeout.on_lapse: "send"`, the paywall off or `lane.anchor_required: false` waits for a person's press, and the whole call waits with it: send those fields in a call of their own. The picture, video and ad settings are set in the console. |
 | The beat: `set_config {lane: {subjects, about}}` W | What the paper covers. `subjects`: the names and words it owns (a company, a place, a field); `about`: one plain sentence. The paper takes only the facts on its lane, so set the lane first; `beats` (what the line goes looking for) and `description` (the public line under the nameplate) do not decide which facts it takes. `set_config`'s whole schema is long: send `describe_tool {name: "set_config"}` only for a field this map does not name. |
-| `create_desk` W | Start another paper under the same account, up to the plan's cap. Takes a `name`, or a `website` to build from (`site_tie` first). |
-| `set_public` W | Make the paper public or private. Ask explicitly; this is a big step. |
+| `create_desk` W | Start the person's first paper, from a sign-in that holds none. Takes a `name`, or a `website` to build from (`site_tie` first). A second paper is the person's own act: the tool answers with a sentence and a link to give them. |
+| `set_public` W | Make the paper public or private. Ask explicitly; this is a big step. Making it public waits for a person's press; making it private happens at once. |
 | `get_paper_state` | `active`, `inactive` or `archived`, and since when. |
 | `get_template {detail?}`, `get_kit` | Current template, what the paper has and what the template shows. `get_template` lists the templates in brief; `detail: "full"` adds each one's structure. |
 | `switch_template {id, dry_run}` W | Wear another template. Always dry run first. A premium template the paper does not own is bought in the console. |
@@ -127,7 +127,7 @@ included, answers 403 `writer_seat`. A removed writer seat answers 403 `seat_gon
 | `push_source {url | text | file_b64, agree}` W | File a public URL or the person's own text or file as a source. `agree` confirms the person has the right to file it. The answer gives the price first. |
 | `list_folders`, `read_folder {folder_id, q?}` | Fact folders and their facts (ids for `cite_ids`). |
 | `create_folder` W, `add_to_folder` W | Make a folder; put one fact in it. |
-| `list_feeds`, `add_feed {url}` W | The paper's own feeds. |
+| `list_feeds`, `add_feed {url}` W | The paper's own feeds. A feed on a site the paper has never read waits for a person's press. |
 
 ## Stories
 
@@ -148,9 +148,22 @@ included, answers 403 `writer_seat`. A removed writer seat answers 403 `seat_gon
 | `publish_story {id, dry_run?}` W | Publish. `dry_run: true` runs the checks and writes nothing: `would_publish`, `blocked_by`, `goes_to`. |
 | `approve_stories` W | Approve waiting drafts (only if this sign-in has the sign-off right; otherwise ask_owner). |
 | `unpublish_story {id, reason?}` W | Take one story off air. |
-| `offline_by_filter {filter, reason, dry_run}` W | Take many off air. Always dry run first. |
+| `offline_by_filter {filter, reason, dry_run}` W | Take many off air. Always dry run first; the call without `dry_run` waits for a person's press. |
 | `tag_story {id, tags}` W | Replace tags. |
 | `run_line` W, `get_line_run {run}` | Run the paper's line; read how the run went. |
+
+## Changes that wait for a person
+
+Four writes do not run when the assistant calls them: `offline_by_filter` without `dry_run`, a
+`set_config` that changes one of the fields named above, `add_feed` on a site the paper has never read,
+and `set_public` making the paper public. Each answers `staged: true` with the change's `id`,
+`status: "waiting"`, what it would do, and an `ask_owner` sentence and link. Give the person the
+sentence and the link, and wait. An admin of the paper sees the change on the paper's desk, with
+what would change and who asked, and presses Approve or Refuse. Approve runs the change once, as
+that person, with every check run again. Do not send the call again: while it waits, the same call
+answers the same change. When the person says they pressed, read the paper back (`get_config`,
+`list_feeds`, `list_stories`) to confirm it ran. A change the person refused in the last day answers
+`change_refused`: ask the person before sending it again. A change no one answers lapses after a week.
 
 ## In the console, not on the `/mcp/claude` connector
 

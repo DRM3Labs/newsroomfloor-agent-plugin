@@ -8,7 +8,7 @@ description: >
   the port strike across three sections", "research the water rate hike and make it the lead",
   "add a sports section", "make the front page darker".
 metadata:
-  version: "0.7.5"
+  version: "0.7.6"
 ---
 
 # Run the desk
@@ -55,7 +55,7 @@ Goal: every later piece by that writer carries the rule.
    links): say so in one sentence, and propose the nearest place that carries it into every later
    piece: the `prompt` of the section(s) only that writer covers (`add_section` upsert with the same
    name and the added rule), or, if the writer shares sections, a line in the desk's `news_prompt`
-   that names the writer. Do not hide the rule in the public bio unless the person wants that.
+   that names the writer (a change to `news_prompt` waits for the person's press on the paper's desk). Do not hide the rule in the public bio unless the person wants that.
 4. Show the before-and-after of the field, approve, apply. Offer to revise that writer's current
    drafts to match (each as its own diff).
 
@@ -121,7 +121,8 @@ its proposal before `apply_template_change`.
 
 ### Take something down
 `get_story`, show what goes off air and why, agree a reason, then `unpublish_story`; for many,
-`offline_by_filter` with `dry_run: true` first.
+`offline_by_filter` with `dry_run: true` first. The call without the dry run waits for the person's
+press on the paper's desk: give them the link the answer carries.
 
 ### Run the line
 For "fill the paper" or "write today's pieces", show what `list_story_leads` suggests, then on a yes

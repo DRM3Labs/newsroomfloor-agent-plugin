@@ -9,7 +9,7 @@ description: >
   answers. The /nrf-start, /nrf-brief, /nrf-desk, /nrf-review, /nrf-daily, /nrf-approve and
   /nrf-dashboard skills all build on it.
 metadata:
-  version: "0.7.5"
+  version: "0.7.6"
 ---
 
 # Newsroom Floor: house rules
@@ -142,7 +142,8 @@ short:
 - **202 staged**: the change waits for an admin's Approve on the paper's desk (a takedown by filter,
   a change to the writer's orders or the checks, a new source host, making the paper public). Give
   the person the `ask_owner` sentence and link. Do not call again: the same call answers the same
-  waiting change.
+  waiting change. It waits even after the person's yes in the chat, so say in the before-and-after
+  which changes will wait for their press (the tool map, "Changes that wait for a person").
 - **403 capability** (for example on `harness_autonomous` or `signed_push`): only the person can change
   that, on the paper's Settings, Agents page. Relay the ask_owner sentence and link.
 - **402**: a plan cap or credits. Relay the number and the way up that the answer gives.

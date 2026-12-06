@@ -6,7 +6,7 @@ description: >
   for a paper", "get me to a first front page", or is using Newsroom Floor for the first time. It takes
   a person from an idea or their own website to a first front page.
 metadata:
-  version: "0.7.5"
+  version: "0.7.6"
 ---
 
 # Start a paper
@@ -25,7 +25,8 @@ nothing yet. `$ARGUMENTS`, if present, is that idea or URL.
    sentence with the link the tool answered with (fallback `https://newsroomfloor.com/agents`).
    Then still help: work through steps 2 to 4 in the conversation as a plan the person can carry into
    the paper once it exists. If a `create_desk` tool is available and its schema allows creating the
-   paper from this sign-in, offer to create it (with approval).
+   paper from this sign-in, offer to create it (with approval). It starts the person's first paper
+   only; a second paper is the person's own act, and the tool answers with the link to give them.
 4. If the paper exists, note what is already set up (`get_config`, `list_shelves`, `list_personas`,
    `list_feeds`, `list_stories`). Do not redo what is there; offer to improve it instead.
 5. Read `get_terms`. If the paper has not signed the harness agreement, no write runs: give the
@@ -50,7 +51,9 @@ Draft the whole setup as one change set for approval, each part as `before → a
 
 - **Nameplate and desk voice:** `set_config` with `nameplate`, `news_prompt` (house voice in a few
   plain rules), daily volume within plan caps, and the `lane`: subjects and anchor words that keep
-  coverage on topic.
+  coverage on topic. The desk voice (`news_prompt`) waits for the person's press on the paper's desk
+  once sent: send it in a `set_config` call of its own, after the rest, and give the person the link
+  the answer carries.
 - **Sections:** 3 to 6 sections (fewer if the plan caps it), each with a `query`, the personas that
   write it, an optional section `prompt`, and `geo` where place matters.
 - **Writers:** ask who writes the paper: AI writers, the person and people they know, or a mix.
@@ -64,7 +67,9 @@ Draft the whole setup as one change set for approval, each part as `before → a
     on the line need an AI writer, and people file into any section by hand.
   - If the person has their own notes, drafts or archive, plan to file them as sources so AI pieces
     are written from what they want.
-- **Sources:** feeds (`add_feed`) and public pages (`push_source`) that cover the lane.
+- **Sources:** feeds (`add_feed`) and public pages (`push_source`) that cover the lane. Each feed
+  on a site the paper has never read waits for the person's press on the paper's desk: say so in the
+  change set.
   Find candidate sources with `search` and the web search tool, and list each with why it fits. From a
   website, include the site's own feed if it has one, and the person's own documents if they offer
   them (`push_source` with `text` or `file_b64`).
@@ -83,7 +88,8 @@ Show it, ask, and apply only what is approved, in this order: config → persona
    `synthesize_story` for a lead feature). Answers of `working` are normal.
 3. When drafts exist, show each as a short summary with sources and run `publish_story` dry runs.
    Publish only what the person approves. Held pieces are success: link to the approval queue.
-4. Ask before `set_public`. A new paper may stay private until the person is happy with it.
+4. Ask before `set_public`. A new paper may stay private until the person is happy with it. Making
+   it public waits for the person's press on the paper's desk: give them the link the answer carries.
 5. Close with the paper's links (the public paper and `/floor/<paper>`), what is on air, what waits,
    and one next step: usually /nrf-daily to keep the paper running each day. Say that in each later
    session the assistant does what they ask first and then says what waits for them (/nrf-brief).
