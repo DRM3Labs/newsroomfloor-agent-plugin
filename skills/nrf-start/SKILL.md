@@ -6,7 +6,7 @@ description: >
   for a paper", "get me to a first front page", or is using Newsroom Floor for the first time. It takes
   a person from an idea or their own website to a first front page.
 metadata:
-  version: "0.7.4"
+  version: "0.7.5"
 ---
 
 # Start a paper
@@ -28,7 +28,9 @@ nothing yet. `$ARGUMENTS`, if present, is that idea or URL.
    paper from this sign-in, offer to create it (with approval).
 4. If the paper exists, note what is already set up (`get_config`, `list_shelves`, `list_personas`,
    `list_feeds`, `list_stories`). Do not redo what is there; offer to improve it instead.
-5. If terms are unsigned, handle `get_terms` / `accept_terms` as the house rules say.
+5. Read `get_terms`. If the paper has not signed the harness agreement, no write runs: give the
+   person the `ask_owner` sentence and link as the house rules say, and wait. They sign it, never the
+   assistant.
 6. Read `get_plan` so the proposal stays within the plan's caps (sections, articles per day).
 
 ## Step 2: Understand the paper
@@ -83,5 +85,5 @@ Show it, ask, and apply only what is approved, in this order: config → persona
    Publish only what the person approves. Held pieces are success: link to the approval queue.
 4. Ask before `set_public`. A new paper may stay private until the person is happy with it.
 5. Close with the paper's links (the public paper and `/floor/<paper>`), what is on air, what waits,
-   and one next step: usually /nrf-daily to keep the paper running each day. Say that each later
-   session opens with a short briefing (/nrf-brief).
+   and one next step: usually /nrf-daily to keep the paper running each day. Say that in each later
+   session the assistant does what they ask first and then says what waits for them (/nrf-brief).

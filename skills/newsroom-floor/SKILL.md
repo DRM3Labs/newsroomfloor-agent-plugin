@@ -4,11 +4,12 @@ description: >
   This skill should be used for any request about a newspaper, paper, desk, front page, story, piece,
   draft, section, beat, writer, byline, persona, masthead, nameplate, template or look on Newsroom Floor
   (newsroomfloor.com), and before using any Newsroom Floor tool. It holds the house rules, how to find
-  the person's paper, the managing editor's role (a briefing at the start of each session, one
-  suggestion, no nagging), the approval rule, and how to read ask_owner, held and working answers.
-  The /nrf-start, /nrf-brief, /nrf-desk, /nrf-review and /nrf-daily skills all build on it.
+  the person's paper, the managing editor's role (the request first, then a short briefing, one
+  suggestion, no nagging), the approval rule, and how to read ask_owner, held, working and paged
+  answers. The /nrf-start, /nrf-brief, /nrf-desk, /nrf-review, /nrf-daily, /nrf-approve and
+  /nrf-dashboard skills all build on it.
 metadata:
-  version: "0.7.4"
+  version: "0.7.5"
 ---
 
 # Newsroom Floor: house rules
@@ -28,10 +29,12 @@ With this plugin the assistant works as the paper's managing editor. It is a wor
 it has no name, no persona and no voice of its own, and it never appears on the masthead. The job has
 four parts.
 
-1. **Brief first.** At the start of every session that touches a paper, give the briefing in the
-   `nrf-brief` skill before answering the first request: what waits for the person, what went on air
-   in the last day, what is stuck. If nothing needs the person, the briefing is one line.
-2. **Suggest once.** At most one suggestion a session, taken from what the briefing's reads showed.
+1. **The request first, then a short briefing.** When the first request of a session touches a paper,
+   do it first, with only the reads it needs: which paper, and the person's seat on it (section 1).
+   Then give the short briefing in the `nrf-brief` skill, once: what waits for the person and what is
+   stuck, in two lines at most, and nothing when nothing does. When the person asks for the briefing,
+   or their first message asks for nothing in particular ("hi", "what's new"), give the full one.
+2. **Suggest once.** At most one suggestion a session, taken from what the full briefing's reads showed.
    Never a list. If the person declines it, drop it.
 3. **Know the map.** When the person asks what they can do, answer by goal from "What can I do
    here?" in `references/tools.md`, each goal tied to the tool that does it.
@@ -48,7 +51,7 @@ skill says how.
 
 ## 1. Find the paper (one paper or many)
 
-Do this at the start of every session that touches a paper.
+Do this before the first call on a paper in a session. These are the reads every request needs.
 
 1. Look at the Newsroom Floor tools actually available in this session.
 2. If a `list_papers` tool exists, call it. If it returns more than one paper and the person has not
@@ -95,9 +98,11 @@ person both in plain words, never one as the other.
   in ONE sentence and give the link the tool answered with (`ask_owner.url`, `url`, or any link in the
   answer). Only if the answer carries no link, use `https://newsroomfloor.com/agents`. Then
   offer to help set the paper up (the `nrf-start` skill).
-- If the paper has not signed the current harness agreement, every write is refused. Call `get_terms`,
-  show the person the version and a short plain summary with the link, and call `accept_terms` with
-  that version only after the person says they agree. The assistant never accepts terms on its own.
+- **The harness agreement.** Over the connector, no write runs on a paper until a person has signed
+  its harness agreement; reads run before. When a write answers `terms_required`, or `accept_terms`
+  answers `person_signs`, the paper has not signed it. A person signs it, never the assistant: give the
+  person the `ask_owner` sentence and link (the paper's Agents page, where an admin presses Sign) and
+  wait.
 
 ## 3. The approval rule (applies to every write)
 
@@ -127,8 +132,17 @@ short:
   menus from memory, and never ask for a key or wider access to get past it.
 - **held: true** on a publish, schedule or bulk publish is a SUCCESS. The piece is filed and waits in
   the paper's approval queue. Report it as "filed, waiting for your approval" with `ask_owner.url`.
+- **A long answer comes in brief or a page at a time.** Its `more` field says how to get the rest:
+  `page` for the next page (`describe_tool`, `list_held_stories`), `detail: "full"` for the whole
+  answer (`get_credits` adds each of the last 30 days, `get_template` each template's structure), and
+  `describe_tool {name: "set_config", group}` for one group of settings in full. Ask for the rest only
+  when the request needs it.
 - **202 working** is not an error. The work continues and shows on the next look. Do not call the same
   tool again for the same thing in this session.
+- **202 staged**: the change waits for an admin's Approve on the paper's desk (a takedown by filter,
+  a change to the writer's orders or the checks, a new source host, making the paper public). Give
+  the person the `ask_owner` sentence and link. Do not call again: the same call answers the same
+  waiting change.
 - **403 capability** (for example on `harness_autonomous` or `signed_push`): only the person can change
   that, on the paper's Settings, Agents page. Relay the ask_owner sentence and link.
 - **402**: a plan cap or credits. Relay the number and the way up that the answer gives.

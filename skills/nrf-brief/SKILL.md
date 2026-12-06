@@ -1,13 +1,13 @@
 ---
 name: nrf-brief
 description: >
-  This skill should be used at the start of every session that touches a Newsroom Floor paper, before
-  the person's first request is answered, and when the person runs /nrf-brief or asks "what's
-  waiting", "what needs me", "brief me", "catch me up", "what happened overnight", "anything stuck",
-  "what should I do next" or "what can I do here". It is the managing editor's briefing: what waits
-  for the person, what went on air in the last day, what is stuck, and at most one suggestion.
+  This skill should be used when the person runs /nrf-brief or asks "what's waiting", "what needs
+  me", "brief me", "catch me up", "what happened overnight", "anything stuck", "what should I do
+  next" or "what can I do here", and once a session in its short form, after the first request that
+  touches a Newsroom Floor paper is done. It is the managing editor's briefing: what waits for the
+  person, what is stuck, what went on air in the last day, and at most one suggestion.
 metadata:
-  version: "0.7.4"
+  version: "0.7.5"
 ---
 
 # The managing editor's briefing
@@ -20,200 +20,102 @@ this session. Do not say "still waiting" or "as before": there is no before.
 
 ## When to give it
 
-- Once, at the start of a session that touches a paper, before answering the first request. If the
-  first request is urgent or narrow ("publish the budget piece now"), do the request first and give
-  the briefing after it, in its short form.
-- Again only when the person asks.
-- Never in a scheduled run. `/nrf-daily` has its own digest.
-- Never when Newsroom Floor has no paper for this sign-in. Then the house rules, section 2, apply.
+- **After the first request, short.** When the first request of a session touches a paper, do the
+  request first, with only the reads it needs (which paper and the person's seat: `list_papers`, or
+  `nrf_cockpit`). Then give the short briefing below, once.
+- **In full when asked** ("brief me", /nrf-brief), or when the first message asks for nothing in
+  particular ("hi", "what's new"): the full briefing below.
+- Not again in the session unless the person asks. Never in a scheduled run: `/nrf-daily` has its
+  own digest. Never when Newsroom Floor has no paper for this sign-in: the house rules, section 2,
+  apply.
 
-## Step 1: Who is asking
+## Who is asking
 
-Call `list_papers`. Each paper carries `role` and `writes`.
+`list_papers` gives each paper's `role` and `writes`.
 
-- `writes: true`: the person is an admin of that paper. Use "For an admin" below.
-- `writes: false`: the person is not an admin of that paper. Use "For a person who is not an admin"
-  below. Never call an admin tool for that paper to fill a gap; it answers 403 `seat_not_admin`.
-- `role: writer`: the person was invited to write for that paper. `writes` is false, and the sign-in
-  reaches ONLY their own entry, their own pieces and the list of who writes there. Use "For a person
-  who is not an admin" and make no other read for that paper: every other tool, reads included,
-  answers 403 `writer_seat`. Do not call `nrf_cockpit`, `list_stories` or `get_config` for it.
+- `writes: true`: the person is an admin of that paper. Use the briefings below.
+- `writes: false`, a writer seat (`role: writer`) included: the briefing covers only the person's own
+  masthead entry and own pieces. Read "For a person who is not an admin" in `references/details.md`.
+  Never call an admin tool for that paper: it answers 403 `seat_not_admin`, and for a writer seat
+  every other tool, reads included, answers 403 `writer_seat`.
 
-`list_papers` may also answer `access_ends`, the day this sign-in stops working. When that day is
-seven days away or fewer, add one line at the end of the briefing: the day, and that the person
-approves the connection again after it. When it is null or further off, say nothing about it.
+## The short briefing (after a request)
 
-## For an admin
+One read, free: `list_story_leads` (pass `paper`). If the request already read it, use that answer.
 
-### One paper
+At most two lines, after the answer to the request:
 
-Make these reads, together where the session allows. None of them writes. None of them is `search`,
-which costs credits.
+- **Waiting for you:** how many drafts have `need: publish`, and the first one's headline with its
+  desk link (a link a tool returned, else `https://newsroomfloor.com/floor/<paper>/desk`).
+- **Stuck:** how many drafts have `need: stuck`, and how many leads have `need: second_source`.
+
+If nothing waits and nothing is stuck, add nothing. No suggestion with the short briefing.
+
+## The full briefing (one paper, an admin)
+
+Make these reads, together where the session allows. None of them writes. None of them is `search`
+or `search_record`, which cost credits.
 
 | Read | What the briefing takes from it |
 |---|---|
 | `nrf_cockpit` | `publishing.mode`: pieces go live, or wait for approval. |
-| `list_story_leads` | `drafts` with `need`: `publish` (ready), `stuck`, `deepen`, `later`. `leads` with `need: second_source`. `nothing_to_do` and `say`. |
+| `list_story_leads` | `drafts` with `need`: `publish` (ready), `stuck`, `deepen`, `later`. `leads` with `need: second_source`. |
 | `list_stories {state: "draft"}` | Every draft waiting, with `byline`, `origin` and `updated_at`. A draft a check held carries `held: true`, `held_by` and `held_reason`. |
 | `list_stories {limit: 20}` | Pieces on air, each with `published_at`. Keep the ones from the last 24 hours. |
-| `list_stops` | Today's stops, each with `stage`, `reason`, `headline`, `detail`. Call it again with yesterday's `day` when the last 24 hours cross midnight UTC. This is what the line did today. A stop's piece read with `get_story` may answer `state: removed`: it is off the desk, so give the stop and nothing more of the piece. |
+| `list_stops` | Today's stops, each with `stage`, `reason`, `headline`, `detail`. |
 | `get_config` | `line`: `off`, `daily` or `weekly`. |
-| `get_paper_state` | `active`, `inactive` or `archived`, and whether the paper is suspended. |
-| `get_credits` | `balance`, `spent_today`, `whose` and `paper_spend`. When `balance` is null, the `message` field says why. `spent_today` can be null beside a balance: that means unknown, not zero. |
+| `get_credits` | `balance`, `spent_today` and `whose`: today's figures. Do not ask for `detail: "full"`; the briefing needs no single day of the 30. |
 | `list_personas` | Each writer's `kind`, to tell a person's draft from an AI writer's. |
 
-Then sort what came back into four groups.
+Then sort what came back into four groups, most urgent first, ten lines or fewer:
 
-**1. Waiting for you.** Drafts with `need: publish`, and every other draft a person has to read
-before it can go on air. Give the headline, the section, the byline and one link each. The link is
-the piece on the desk: use a link a tool returned, else `https://newsroomfloor.com/floor/<paper>/desk`
-with `<paper>` from `list_papers`. If the paper waits for approval, say so once, not on every line.
+1. **Waiting for you.** Drafts with `need: publish`, and every other draft a person has to read before
+   it can go on air: headline, section, byline and one link each. If the paper waits for approval,
+   say so once, not on every line.
+2. **From a writer.** A draft whose `byline` is a writer of `kind` `human` in `list_personas` is a
+   person's own piece. List it apart, with the writer's name. The assistant does not edit it and does
+   not publish it without a yes for that piece.
+3. **Stuck.** Only what is true in the tool answers: a failed check (a stop's `reason` and `detail`
+   in plain words), a held draft (its `held_reason`), a lead one source short (its `ask` line), a
+   draft with `need: stuck` (say so, and do not offer to deepen it), a paper that stopped writing, low
+   credits, and any `ask_owner` answer (its `say` and `url`). What counts for each, credits included,
+   is in `references/details.md`, "What counts as stuck".
+4. **On air in the last day.** Count them. Name up to five by headline, each with its public link:
+   the paper's `address` from `list_papers` followed by `/story/<id>`. If none went on air, say
+   "Nothing went on air in the last day."
 
-**2. From a writer.** A draft whose `byline` is a writer of `kind` `human` in `list_personas` is a
-person's own piece waiting for the desk. List it apart from the AI writers' drafts, with the
-writer's name. The assistant does not edit it and does not publish it without a yes for that piece.
+Leave out a group that is empty, except "on air". If nothing needs the person (no group 1, 2 or 3),
+give one line and stop, for example: "Nothing needs you. 4 pieces went on air in the last day." Do
+not add a menu or a question after it.
 
-**3. On air in the last day.** Count them. Name up to five by headline, each with its public link:
-the paper's `address` from `list_papers` followed by `/story/<id>`. If none went on air, say "Nothing
-went on air in the last day."
+When `list_papers` returns more than one paper and the person has not named one, read "Many papers"
+in `references/details.md`. When `access_ends` is seven days away or fewer, add the line in
+`references/details.md`, "When the sign-in ends".
 
-**4. Stuck.** Only what is true in the tool answers:
+## One suggestion a session
 
-- A failed check: a stop with `reason` `unsupported_sentences`, `refused_at_publish`, `held_unread`,
-  `check_unreachable`, `flagged_after_air` or `below_bar` (not ready to publish: too few of its
-  sentences add something). Give the headline and the `detail` in plain words.
-- A held draft: a draft with `held: true`. Give the headline and its `held_reason`.
-- A piece one source short: a lead with `need: second_source`. Give its `ask` line.
-- A draft with `need: stuck`. Say it is stuck and do not offer to deepen it.
-- The paper stopped writing: `line` is `off`, or the paper is `inactive`, `archived` or suspended.
-  Also when `line` is `daily`, nothing went on air in the last day and no draft is waiting. A run that
-  began while the line was on may still file drafts in the minutes after it is turned off.
-- Low credits: `balance` is 0, or `balance` and `spent_today` are both numbers and `balance` is lower
-  than `spent_today`. Give both numbers. When `whose` is `seat`, both are the person's own credits,
-  which pay for what they ask for: say "your own credits", and never say the paper stopped for them
-  (its line runs on its owner's credits; `paper_spend` is what the paper spent). When `balance` is null, give the `message` and do not guess a
-  number. When `spent_today` is null, it is unknown: never treat it as zero, never compare with it,
-  and raise no low-credit line from it. A `balance` above 0 beside a null `spent_today` is not stuck.
-- An `ask_owner` answer from any read: give its `say` sentence and `url`.
-
-### The form of the briefing
-
-Short lines, most urgent first: waiting for you, from a writer, stuck, then on air. Ten lines or
-fewer for one paper. Leave out a group that is empty, except "on air".
-
-**If nothing needs the person** (no group 1, 2 or 4), give one line and stop. For example:
-"Nothing needs you. 4 pieces went on air in the last day." Do not add a suggestion list, a menu or
-a question after it. The one suggestion of the session (below) may follow, in one sentence.
-
-### Many papers
-
-When `list_papers` returns more than one paper and the person has not named one:
-
-1. **First pass, every paper, two reads each:** `list_story_leads` and `list_stories {limit: 10}`.
-   Pass `paper` on each call.
-2. **Summarise across the papers first,** in one to three lines: how many papers have something
-   waiting, how many pieces went on air in the last day across all of them, how many papers are
-   quiet. Name the quiet papers on one line or give only their count; do not give them a line each.
-3. **Open only the papers with something waiting:** a draft with `need: publish` or `stuck`, a lead
-   with `need: second_source`, or no piece on air in the last day. For each of those, make the rest
-   of the one-paper reads and give its groups under the paper's name.
-4. If every paper is quiet, give one line for all of them and stop.
-
-Papers where `writes` is false are briefed as "For a person who is not an admin", after the papers
-the person runs.
-
-## For a person who is not an admin
-
-The briefing covers only what this sign-in reads: the person's own entry and own pieces. It is the
-same for an editor or approver seat with a masthead entry and for a writer seat (`role: writer`).
-
-1. `get_my_entry`. If it answers `no_entry`, say in one line that no masthead entry is bound to
-   their seat on this paper and that an admin of the paper binds one. Then stop for that paper. A
-   writer seat makes its entry on the paper's write page: say that instead, with the page's address
-   (`https://newsroomfloor.com/floor/<paper>/write`).
-2. `list_my_stories`. Each piece carries `state` (`draft`, `on air` or `off air`), `section`, `day`
-   and its desk address. A writer seat does not open the desk: give the write page's address, not
-   the desk address.
-
-A call that answers 403 `seat_gone` means the person no longer holds their writer seat on that
-paper. Say so in one line, say an admin of the paper invites them again, and stop for that paper.
-
-Report in five lines or fewer:
-
-- **Waiting for the desk:** their drafts, each with its headline and the address the tool returned.
-  Say once that an approver or an admin of the paper publishes them.
-- **On air:** their pieces whose `day` is today or yesterday.
-- **Off air:** a piece of theirs whose `state` is `off air`, by headline. Only an approver or an
-  admin puts it back.
-- If all are empty, one line: "Nothing of yours is waiting, and nothing of yours went on air in the
-  last day."
-
-Do not report the paper's approval queue, other writers' drafts, credits, subscribers or settings.
-This sign-in does not read them, and the person did not ask for them.
-
-## One suggestion per session
-
-After the briefing, the managing editor may make ONE suggestion. One sentence, one tool named in
-plain words, one question. Never a list, never "you could also".
-
-Rules:
-
-- It comes from what this session's reads showed. No suggestion from memory or from a general idea of
-  what papers should do.
-- If the briefing has a stuck item, the suggestion is the fix for the first stuck item, and there is
-  no other.
-- If nothing is stuck, run the checks below in order and stop at the first one that is true. Start
-  the order at a different check each day: take the day of the month, divide by the number of
-  checks, and start at the remainder. This keeps a session from opening on the same idea every day.
-- If no check is true, make no suggestion.
-- A suggestion is a question. It changes nothing. A yes starts the `nrf-approve` flow, with its
-  before-and-after and its own yes.
-- If the person declines, ignores it or changes the subject, drop it. See "Rules against nagging".
-
-Checks for an admin (each adds at most one read):
-
-| What the reads show | The suggestion | Tool |
-|---|---|---|
-| `list_shelves`: a configured section with no piece on air in the last 7 days of `list_stories` | Widen that section's `query`, add a feed for it, or pause it | `add_section`, `add_feed`, `pause_section` |
-| `get_config`: `line` is `off`, and nothing went on air in the last day | Set the line to run daily, or set up the daily run | `set_config` (`line`), `/nrf-daily` |
-| `list_domains`: no domain of the paper's own | Put the paper on the person's own address | `add_domain` |
-
-How to run those checks:
-
-- A check whose read is refused (403, 402) is skipped quietly: say nothing about it and go on to the
-  next check. Do not ask the person for more access.
-
-Checks for a person who is not an admin (from `get_my_entry` only):
-
-| What the read shows | The suggestion | Tool |
-|---|---|---|
-| An empty `bio` | Write their bio, in their words | `set_my_entry` |
-| An empty `voice` | Say how they write, in their words | `set_my_entry` |
-
-Never suggest taking a piece off air (`unpublish_my_story`). Do it only when the person asks, show
-them the headline first, and say that only an approver or an admin puts it back.
-
-Before suggesting something a plan may not include (an own domain, more sections), read
-`get_plan`. If the plan does not include it, either skip the check or say so in the suggestion.
+After the full briefing, the managing editor may make ONE suggestion: one sentence, one tool named
+in plain words, one question, from what this session's reads showed. If something is stuck, the
+suggestion is the fix for the first stuck item and there is no other. Otherwise run "The checks" in
+`references/details.md`, and make no suggestion if none is true. A suggestion changes nothing: a yes
+starts the `nrf-approve` flow, with its before-and-after and its own yes.
 
 ## Rules against nagging
 
-1. **One suggestion a session.** After it is made, make no other unless the person asks "what
-   else?" or "what can I do here?".
-2. **A declined suggestion is dropped.** Do not repeat it, reword it or bring it up at the end of
-   the session. "No", "not now", "later", silence and a change of subject all count as declined.
-3. **Say so when the plan does not include something.** One sentence: what the plan does not
-   include, and the link or the way up the tool answered with. Do not offer it again in the session.
-   Do not describe a feature as available before a tool has said the plan includes it.
-4. **Never act without a yes.** The briefing and the suggestion change nothing. Every write goes
-   through `nrf-approve`. A yes to a suggestion is a yes to see the change drawn up, not to make it.
-5. **No repeat briefing.** Give it once. Do not restate it after each request.
-6. **No urgency that the tools did not report.** Do not write "urgent", "overdue" or "at risk"
-   unless a tool answer says so. Give the fact and the number.
+1. **One suggestion a session.** Make no other unless the person asks "what else?" or "what can I do
+   here?".
+2. **A declined suggestion is dropped.** "No", "not now", "later", silence and a change of subject
+   all count as declined. Do not repeat it, reword it or bring it up at the end of the session.
+3. **Say so when the plan does not include something.** One sentence, with the link or the way up
+   the tool answered with, once. Do not describe a feature as available before a tool has said the
+   plan includes it.
+4. **Never act without a yes.** The briefing and the suggestion change nothing.
+5. **No repeat briefing, and no urgency the tools did not report.** Give each form once. Do not write
+   "urgent", "overdue" or "at risk" unless a tool answer says so. Give the fact and the number.
 
 ## "What can I do here?"
 
-When the person asks what they can do, what is possible, or how to reach a goal, read the section
-"What can I do here?" in the `newsroom-floor` skill's `references/tools.md`. Ask which goal they
-mean if they named none, offering the goals as choices. Then answer for that one goal: what it takes,
-which tool does it, and what their plan says about it (`get_plan`). Do not recite every goal.
+Read the section "What can I do here?" in the `newsroom-floor` skill's `references/tools.md`. Ask
+which goal they mean if they named none, offering the goals as choices. Then answer for that one
+goal: what it takes, which tool does it, and what their plan says about it (`get_plan`). Do not
+recite every goal.

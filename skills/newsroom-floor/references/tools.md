@@ -2,7 +2,7 @@
 
 The tools of the connector this plugin adds: `https://newsroomfloor.com/mcp/claude` in Claude, and
 `https://newsroomfloor.com/mcp` in other assistants, which carries these and a few more. The live tool
-list and each tool's schema win over this file; `describe_tool` gives any tool's whole description.
+list and each tool's schema win over this file; `describe_tool` gives any tool's whole description, a page at a time.
 "W" marks a tool that writes and so needs the person's yes first (see `nrf-approve`).
 
 ## What can I do here?
@@ -61,13 +61,13 @@ from the tool's answer and does not ask for access to their domain account.
 | `nrf_cockpit` | Read-only self-check: paper, tier, what this sign-in may do, `publishing.mode`, `publishing.floors`. Call first. |
 | `list_papers` | Every paper the sign-in covers, each with `role` (`admin`, `approver`, `editor` or `writer`), `writes` and `address`, and `access_ends`: the day the sign-in stops working (null: no end). Pass `paper` on the other tools when it covers more than one. |
 | `papers_at_a_glance` | Every paper the person runs, one row each, most pressing first. |
-| `get_terms` / `accept_terms {version}` W | Read / sign the harness agreement. Writes are refused until signed. Only on the person's explicit agreement. |
+| `get_terms` / `accept_terms` | Read the harness agreement / hand the person the page where they sign it. Over the connector every write is refused until a person signs it on the paper's Agents page; the assistant never signs it. |
 | `get_plan` | Plan and caps (properties, topics, articles a day). |
-| `get_credits` | The person's credit `balance`, `spent_today`, `spent_30d`, and what this paper spent. A null `balance` comes with a `message` that says why. |
+| `get_credits {detail?}` | The person's credit `balance`, `spent_today`, `spent_30d`, and what this paper spent: today's figures and the 30 days' totals; `detail: "full"` adds each of the last 30 days. A null `balance` comes with a `message` that says why. |
 | `search_help {q}` | Search Newsroom Floor's help desk for product questions. Use it instead of describing menus from memory. |
 | `get_floor` | The console as rooms and pages, each with its address. Use it to give the person the exact link. |
 | `file_ticket` W | Open a support ticket, filed under the signed-in person's account. |
-| `describe_tool {name}` | A tool's whole description and schema. |
+| `describe_tool {name, page?, group?, detail?}` | A tool's whole description and schema, about 8 KB a page: `names` for up to 10, `page` for the next page. `set_config` comes in brief by group of settings: `group` for one group, `detail: "full"` for every field. |
 
 ## Paper setup
 
@@ -78,7 +78,7 @@ from the tool's answer and does not ask for access to their domain account.
 | `create_desk` W | Start another paper under the same account, up to the plan's cap. Takes a `name`, or a `website` to build from (`site_tie` first). |
 | `set_public` W | Make the paper public or private. Ask explicitly; this is a big step. |
 | `get_paper_state` | `active`, `inactive` or `archived`, and since when. |
-| `get_template`, `get_kit` | Current template, what the paper has and what the template shows. |
+| `get_template {detail?}`, `get_kit` | Current template, what the paper has and what the template shows. `get_template` lists the templates in brief; `detail: "full"` adds each one's structure. |
 | `switch_template {id, dry_run}` W | Wear another template. Always dry run first. A premium template the paper does not own is bought in the console. |
 | `ask_template_change {request}` | Turn a plain request into a template proposal (writes nothing; one model call on the person's credits). |
 | `apply_template_change {proposal}` W | Apply that proposal. |
@@ -136,7 +136,7 @@ included, answers 403 `writer_seat`. A removed writer seat answers 403 `seat_gon
 | `list_story_leads {include_covered?}` | Free. Drafts and leads with `need` (`write`, `deepen`, `publish`, `second_source`, `stuck`, `later`, `drafted`), `nothing_to_do`, `say`, `write_limit`, `deepen_limit`. |
 | `list_stories {state?, section?, limit?}` | Stories on air, newest first. `state: "draft"` lists drafts waiting; `"held"` the ones held, with why. |
 | `list_stops {day?}` | What did not reach the air on one UTC day and why. |
-| `list_held_stories` | Stories held because only one outlet carries them. |
+| `list_held_stories {page?}` | Stories held because only one outlet carries them, ten a page: `count` is the whole list, `page` reads the next. |
 | `get_story {id}` | One story in full. The "before" for every edit diff. |
 | `get_proof {id}` | The signed receipt. |
 | `write_story {subject, persona?, section?}` W | The paper writes a draft from its record, through its writer and fact check, on the person's credits. With no `section` it files under the paper's default section. A thin record answers `thin: true` and writes nothing. |

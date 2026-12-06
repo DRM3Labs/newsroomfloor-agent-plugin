@@ -1,8 +1,8 @@
 {
   "name": "newsroom-floor",
   "displayName": "Newsroom Floor",
-  "version": "0.7.4",
-  "description": "Start and run your own AI-written newspaper on Newsroom Floor (newsroomfloor.com). Claude works as the paper's managing editor: a short briefing at the start of each session, every change shown as a before-and-after, and nothing published until you say so.",
+  "version": "0.7.5",
+  "description": "Start and run your own AI-written newspaper on Newsroom Floor (newsroomfloor.com). Claude works as the paper's managing editor: your request first, then a short briefing of what waits for you, every change shown as a before-and-after, and nothing published until you say so.",
   "author": {
     "name": "DRM3 Labs Corp",
     "url": "https://newsroomfloor.com"

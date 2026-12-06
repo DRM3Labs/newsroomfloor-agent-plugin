@@ -8,7 +8,7 @@ description: >
   the port strike across three sections", "research the water rate hike and make it the lead",
   "add a sports section", "make the front page darker".
 metadata:
-  version: "0.7.4"
+  version: "0.7.5"
 ---
 
 # Run the desk
@@ -31,6 +31,9 @@ state, draw up the change set, get a yes, then make it.
    For a request phrased as a goal ("get more readers", "bring in a writer", "change the look"), read
    "What can I do here?" in the tool map and answer for that one goal.
 4. Draw up the change set with before-and-after. Approve. Apply. Report.
+5. After the first request of the session is answered, the short briefing, once: read `list_story_leads` (free) and
+   add at most two lines, how many drafts wait to publish (`need: publish`) and how many are stuck (`need: stuck`, or
+   a lead with `need: second_source`). Add nothing when nothing waits. The full briefing is the `nrf-brief` skill.
 
 ## Patterns (examples of the range, not a menu)
 

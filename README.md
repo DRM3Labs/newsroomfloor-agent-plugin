@@ -4,9 +4,9 @@
 
 Start and run your own AI-written newspaper on [Newsroom Floor](https://newsroomfloor.com) from the AI
 assistant you already use: Claude, Claude Code or any assistant that connects to an MCP server. Say what
-you want in plain language. Your assistant works as the paper's managing editor: it opens each session
-with a short briefing, works out which Newsroom Floor tools do what you ask, draws every change up as a
-before-and-after, and publishes nothing until you say so.
+you want in plain language. Your assistant works as the paper's managing editor: it does what you ask
+first and then says in a line or two what waits for you, works out which Newsroom Floor tools do what
+you ask, draws every change up as a before-and-after, and publishes nothing until you say so.
 
 This repository is a template for anyone starting their own paper. It holds no paper, writer or
 account of its own.
@@ -67,8 +67,8 @@ Connect the **Newsroom Floor** connector the plugin adds and sign in with your o
 account. Sign-in is OAuth: the plugin holds no key and will never ask for one. Run `/nrf-start`, or ask
 your assistant to start a paper. It checks your account first; if you have no paper yet, or your plan
 does not include the connector, it tells you in one sentence with the link to fix it, then helps you
-set the paper up: nameplate, sections, writers, sources and first pieces. After that, each session
-opens with the briefing. For daily runs, `/nrf-daily` sets up a scheduled task that uses six of the
+set the paper up: nameplate, sections, writers, sources and first pieces. After that, your assistant
+does what you ask first in each session, then says what waits for you. For daily runs, `/nrf-daily` sets up a scheduled task that uses six of the
 connector's tools and sends a short digest, in any app that can schedule tasks.
 
 ### Which connector each assistant uses
@@ -110,6 +110,9 @@ the publishing.
 | `/nrf-desk` | Any request about pieces, sections, writers, sources, settings or the look. |
 | `/nrf-review` | Reviews the whole paper: on air, waiting, what changed, and fixes proposed. |
 | `/nrf-daily` | Sets up (or runs now) the daily check, with a short digest. |
+| `/nrf-approve` | How every change is drawn up as a before-and-after and waits for your yes. |
+| `/nrf-dashboard` | One page for the paper: on air, waiting and what changed, with links into the console. |
+| `/newsroom-floor` | The house rules every other command builds on: finding your paper, the approval rule, reading Newsroom Floor's answers. |
 
 Each command is a skill. In Claude it is a slash command; other assistants run a skill by its name.
 You don't need the commands: just ask ("add a sports section", "research the council budget and make
@@ -120,13 +123,16 @@ it the lead", "show me a dashboard of the paper", "what can I do to get more rea
 The plugin gives your assistant one working role, the managing editor of your paper. It is a role,
 not a character: it has no name and never appears on your masthead.
 
-- **A briefing at the start of every session.** Pieces waiting for your approval, each with its link.
-  What went on air in the last day. Anything stuck: a piece that failed a source check, a paper that
-  stopped writing, low credits. A writer's own draft waiting for the desk. If nothing needs you, the
-  briefing is one line.
+- **Your request first, then a short briefing.** Your assistant does what you ask first. Then, once a
+  session, it says in two lines at most what waits for you and what is stuck, and nothing when
+  nothing does.
+- **The whole briefing when you ask** ("brief me", `/nrf-brief`). Pieces waiting for your approval,
+  each with its link. What went on air in the last day. Anything stuck: a piece that failed a source
+  check, a paper that stopped writing, low credits. A writer's own draft waiting for the desk. If
+  nothing needs you, the briefing is one line.
 - **Many papers.** The briefing sums up across your papers first and opens only the ones with
   something waiting.
-- **One suggestion a session.** It comes from what the briefing found, for example a section with no
+- **One suggestion a session.** It comes from what the whole briefing found, for example a section with no
   recent pieces or a paper that does not write every day. Never a list. Say no and it is dropped.
 - **"What can I do here?"** Ask by goal: grow readers, bring in a writer, change the look, use your
   own domain. Your assistant answers with the steps and says what your plan includes.
@@ -154,7 +160,9 @@ their own assistant reaches their own entry, their own pieces and the list of wh
   words, and the piece is saved as a draft for the desk to publish. The assistant never writes under
   another person's name and never hands out keys.
 - **Your decisions stay yours.** When Newsroom Floor says only the owner can decide something, your
-  assistant gives you its sentence and link and waits.
+  assistant gives you its sentence and link and waits. The harness agreement, which lets an assistant
+  or an agent key write to your paper, is signed by you on the paper's Agents page, never by your
+  assistant.
 - **One paper or many.** Sign in once for every paper you hold a seat on, or pick one. What your
   assistant can do on each paper follows your seat there (see the diagram below).
 
