@@ -228,8 +228,9 @@ sequenceDiagram
   Floor's full tool list. The plugin contains no keys, no code, no hooks and no scripts: only
   instructions (skills) for your assistant, and each assistant's setup file.
 - **What goes to Newsroom Floor:** the changes you approve to your paper (pieces, sections, writers,
-  sources, settings, look) and the sources you choose to file, such as public web pages or your own
-  notes and documents.
+  sources, settings, look) and the sources you choose to file: public URLs submitted directly to
+  `push_source` / `push_sources` so Newsroom Floor fetches and seals a signed `fetch_receipt` (with pasted
+  text or files used only for your own material or when a URL fetch fails). Verify receipts via `get_proof`.
 - **What stays with your assistant:** drafts and before-and-after diffs shown in your chat, and the
   optional dashboard page, which your assistant builds in your own account (in Claude, an artifact)
   from your paper's data.

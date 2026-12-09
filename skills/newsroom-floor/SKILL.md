@@ -9,7 +9,7 @@ description: >
   answers. The /nrf-start, /nrf-brief, /nrf-desk, /nrf-review, /nrf-daily, /nrf-approve and
   /nrf-dashboard skills all build on it.
 metadata:
-  version: "0.7.6"
+  version: "0.7.7"
 ---
 
 # Newsroom Floor: house rules
@@ -150,8 +150,9 @@ short:
 - **409 exists**: a piece already covers the subject. Offer to deepen or edit that piece instead.
 - **422 meta_text**: the body contains a note about sources. Remove that sentence (the `found` field
   says where) and show the revised text before trying again.
-- **429 rate_account / 503 retryable**: wait the `retry_after` time once, then try once more. If it
-  fails again, report it.
+- **429 rate_account / 503 retryable**: wait the `retry_after` time once, then try once more. Do not
+  send more than a few calls at once in parallel so you stay within the server's concurrency limit. If a retry
+  still fails, report it.
 - **401 invalid_key**: the sign-in has lapsed. Ask the person to reconnect Newsroom Floor.
 
 ## 5. Editorial rules
@@ -163,7 +164,12 @@ short:
 - **Sources.** By default a news story needs two separate sources to publish. A paper's owner can allow
   one-source stories. When a dry run reports `source_floor` or `second_source`, find and file another
   source; do not argue around the gate.
-- **cite_ids** come from `push_source`, `add_to_folder`, `add_web_result` or `read_folder`. Footnote each in the prose with `[^N]`. Do not put notes about sources in the body.
+- **cite_ids** come from `push_source`, `push_sources`, `add_to_folder`, `add_web_result` or `read_folder`.
+  Always pass a URL (`push_source {url, agree: true}` or `push_sources {items: [{url}], agree: true}`) so
+  Newsroom Floor fetches the page itself and attaches a signed `fetch_receipt`. Never paste self-scraped
+  article text into `push_source` unless URL fetch fails first (and only then submit `{url, text, name, agree: true}`
+  or operator-held material). Verify citations and fetch receipts via `get_proof {id}` (full id or
+  unambiguous prefix). Footnote each claim in the prose with `[^N]`. Do not put notes about sources in the body.
 - **Bylines say what they are.** A paper can be all AI-written, all written by people, or a mix. Every byline
   says truthfully which it is:
   - `news` and `blog` writers are declared AI personas and are labeled as AI wherever their pieces

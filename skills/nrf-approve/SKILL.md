@@ -7,7 +7,7 @@ description: >
   waiting", "publish it", "go ahead", "looks good", or asks to see a diff. It defines how changes are
   drawn up as before-and-after diffs and how approval works.
 metadata:
-  version: "0.7.6"
+  version: "0.7.7"
 ---
 
 # Approve: draw it up, show it, wait
@@ -25,9 +25,9 @@ For each item give: what it touches (piece, section, writer, setting), why, and 
 3. Show a diff of headline, dek and body: a short unified diff in a code block with `-` and `+`
    lines, or for long pieces, the changed paragraphs side by side. List any `cite_ids` added or
    removed and what each source is.
-4. If the piece would go on air, run `publish_story {id, dry_run: true}` and report `would_publish`,
-   `blocked_by` and `goes_to` in plain words ("goes to your approval queue", "blocked: needs a second
-   source").
+4. If the piece would go on air, run `publish_story {id, dry_run: true}` (or `edit_story {..., dry_run: true}`)
+   and report `would_publish`, `blocked_by`, grounding checks, and `goes_to` in plain words. Verify
+   sources and `fetch_receipt`s with `get_proof {id}`.
 
 ### New pieces
 Show headline, dek, byline (the persona, labeled as an AI persona), section, the sources it stands on,

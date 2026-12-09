@@ -6,7 +6,7 @@ description: >
   on air, what waits for approval and what changed on their Newsroom Floor paper in one place. It builds
   one page with links into the paper's own console.
 metadata:
-  version: "0.7.6"
+  version: "0.7.7"
 ---
 
 # Dashboard page

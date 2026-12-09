@@ -6,7 +6,7 @@ description: >
   "is this slop", "what should I fix". It reviews the whole paper, shows what is on air, what waits for
   approval and what changed, and proposes fixes for approval.
 metadata:
-  version: "0.7.6"
+  version: "0.7.7"
 ---
 
 # Review the paper
@@ -17,13 +17,14 @@ writer, "sourcing only", "last week").
 
 ## 1. Read the paper
 
-Find the paper and call `nrf_cockpit`. Then read, in parallel where possible:
-- On air and drafts: `list_stories` (all, and `state: "draft"`), `list_story_leads`.
+Find the paper and call `nrf_cockpit`. Then read, using triage projections where useful:
+- On air, stats, and drafts: `list_stories {stats: true}` and targeted `list_stories` (`state: "draft"`,
+  `state: "held"`, `fields: [...]`), plus `list_story_leads {sort: "score"}`.
 - Structure: `get_config`, `list_shelves`, `list_personas`, `list_feeds`, `get_plan`.
 - Look: `get_template`, `get_kit`.
 - Performance: `get_metrics {days: 7}`.
-Open a sample of recent pieces with `get_story` (at least one per section, more for a small paper) and
-check their proofs with `get_proof` where useful.
+Open a sample of recent pieces with `get_story` (full id or unambiguous prefix; at least one per section,
+more for a small paper) and check their receipts, citations, and `fetch_receipt`s with `get_proof`.
 
 ## 2. Review against these questions
 

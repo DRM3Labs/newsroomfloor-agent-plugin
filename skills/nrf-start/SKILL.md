@@ -6,7 +6,7 @@ description: >
   for a paper", "get me to a first front page", or is using Newsroom Floor for the first time. It takes
   a person from an idea or their own website to a first front page.
 metadata:
-  version: "0.7.6"
+  version: "0.7.7"
 ---
 
 # Start a paper
@@ -67,12 +67,13 @@ Draft the whole setup as one change set for approval, each part as `before → a
     on the line need an AI writer, and people file into any section by hand.
   - If the person has their own notes, drafts or archive, plan to file them as sources so AI pieces
     are written from what they want.
-- **Sources:** feeds (`add_feed`) and public pages (`push_source`) that cover the lane. Each feed
+- **Sources:** feeds (`add_feed`) and public URLs (`push_source {url, agree: true}` or `push_sources`)
+  that cover the lane. Always submit public URLs so Newsroom Floor fetches the page and signs its `fetch_receipt`. Each feed
   on a site the paper has never read waits for the person's press on the paper's desk: say so in the
   change set.
   Find candidate sources with `search` and the web search tool, and list each with why it fits. From a
-  website, include the site's own feed if it has one, and the person's own documents if they offer
-  them (`push_source` with `text` or `file_b64`).
+  website, include the site's own feed if it has one, and the person's own documents (`push_source` with
+  `text` or `file_b64` when not on a public URL, or only if URL fetch fails first).
 - **Look:** offer a template from `get_template` (with `try_urls` to preview). A banner and pictures
   are made in the console. Note anything that costs credits.
 

@@ -7,7 +7,7 @@ description: >
   touches a Newsroom Floor paper is done. It is the managing editor's briefing: what waits for the
   person, what is stuck, what went on air in the last day, and at most one suggestion.
 metadata:
-  version: "0.7.6"
+  version: "0.7.7"
 ---
 
 # The managing editor's briefing
