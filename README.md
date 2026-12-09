@@ -161,8 +161,8 @@ their own assistant reaches their own entry, their own pieces and the list of wh
   another person's name and never hands out keys.
 - **Your decisions stay yours.** When Newsroom Floor says only the owner can decide something, your
   assistant gives you its sentence and link and waits. The harness agreement, which lets an assistant
-  or an agent key write to your paper, is signed by you on the paper's Agents page, never by your
-  assistant. Four bigger changes wait for your own press on the paper's desk, even after you say yes
+  or an agent key write to your paper, is signed by you once for your account (or on the paper's Agents
+  page), never by your assistant. Four bigger changes wait for your own press on the paper's desk, even after you say yes
   in the chat: taking many pieces off air, changing the writer's standing orders or how the paper is
   checked, adding a source on a site the paper has never read, and making the paper public.
 - **One paper or many.** Sign in once for every paper you hold a seat on, or pick one. What your

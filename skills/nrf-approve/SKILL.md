@@ -7,7 +7,7 @@ description: >
   waiting", "publish it", "go ahead", "looks good", or asks to see a diff. It defines how changes are
   drawn up as before-and-after diffs and how approval works.
 metadata:
-  version: "0.7.7"
+  version: "0.7.8"
 ---
 
 # Approve: draw it up, show it, wait
@@ -39,8 +39,8 @@ not go on air; say so.
 2. Show each changed field as `field: before → after`. For long text fields (prompts, bios) show a
    diff.
 3. Use the tool's dry run where it has one (`switch_template`, `offline_by_filter`, `publish_story`,
-   `edit_my_story`) and report what it says. For a template, offer the
-   `try_urls` from `get_template` so the person can see it live without saving.
+   `merge_stories`, `reject_draft`, `archive_draft`, `edit_my_story`) and report what it says. For a
+   template, offer the `try_urls` from `get_template` so the person can see it live without saving.
 4. Say plainly if a change spends credits (`buy: true`) or makes the paper public.
 5. Say which changes will wait for the person's own press on the paper's desk after the call (a change
    to the writer's orders or to how the paper is checked, a feed on a site the paper has never read,

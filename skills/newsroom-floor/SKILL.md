@@ -9,7 +9,7 @@ description: >
   answers. The /nrf-start, /nrf-brief, /nrf-desk, /nrf-review, /nrf-daily, /nrf-approve and
   /nrf-dashboard skills all build on it.
 metadata:
-  version: "0.7.7"
+  version: "0.7.8"
 ---
 
 # Newsroom Floor: house rules
@@ -100,9 +100,9 @@ person both in plain words, never one as the other.
   offer to help set the paper up (the `nrf-start` skill).
 - **The harness agreement.** Over the connector, no write runs on a paper until a person has signed
   its harness agreement; reads run before. When a write answers `terms_required`, or `accept_terms`
-  answers `person_signs`, the paper has not signed it. A person signs it, never the assistant: give the
-  person the `ask_owner` sentence and link (the paper's Agents page, where an admin presses Sign) and
-  wait.
+  answers `person_signs`, the harness agreement is not signed yet. A person signs it, never the
+  assistant: give the person the `ask_owner` sentence and link (where an admin signs once for their
+  account, or on the paper's Agents page) and wait.
 
 ## 3. The approval rule (applies to every write)
 
@@ -113,11 +113,11 @@ short:
   more with the web) and `search_record` (1 credit). Do not call them for a briefing or a review the
   person did not ask for. A yes to a piece of work covers the reads that cost nothing; a paid read
   is named in the before-and-after, with its price, or asked for on its own.
-- Writing spends credits. `write_story`, `synthesize_story`, `deepen_story`, `run_line` and
-  `ask_template_change` run the paper's writer and fact check on the person's credits, as the model
-  calls are made; no tool gives the price before. Say in the before-and-after that it spends
-  credits, never give a figure no tool answered, and after the call read `get_credits` to say what
-  it spent.
+- Writing spends credits. `write_story`, `synthesize_story`, `deepen_story`, `update_story`,
+  `run_line`, `push_source`, `push_sources`, and `ask_template_change` run the paper's writer, forge, and
+  fact check on the person's credits, as the model calls are made; no tool gives the price before. Say
+  in the before-and-after that it spends credits, never give a figure no tool answered, and after the call
+  read `get_credits` to say what it spent.
 - Before any tool that writes (config, sections, writers, sources, look, story text, publish,
   unpublish, takedown, schedule, delete), show the proposed change as a before-and-after and wait for
   a clear yes.

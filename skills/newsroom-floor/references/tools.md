@@ -61,7 +61,7 @@ from the tool's answer and does not ask for access to their domain account.
 | `nrf_cockpit` | Read-only self-check: paper, tier, what this sign-in may do, `publishing.mode`, `publishing.floors`. Call first. |
 | `list_papers` | Every paper the sign-in covers, each with `role` (`admin`, `approver`, `editor` or `writer`), `writes` and `address`, and `access_ends`: the day the sign-in stops working (null: no end). Pass `paper` on the other tools when it covers more than one. |
 | `papers_at_a_glance` | Every paper the person runs, one row each, most pressing first. |
-| `get_terms` / `accept_terms` | Read the harness agreement / hand the person the page where they sign it. Over the connector every write is refused until a person signs it on the paper's Agents page; the assistant never signs it. |
+| `get_terms` / `accept_terms` | Read the harness agreement / hand the person the page where they sign it. Over the connector every write is refused until a person signs it (once for their account, or on the paper's Agents page); the assistant never signs it. |
 | `get_plan` | Plan and caps (properties, topics, articles a day). |
 | `get_credits {detail?}` | The person's credit `balance`, `spent_today`, `spent_30d`, and what this paper spent: today's figures and the 30 days' totals; `detail: "full"` adds each of the last 30 days. A null `balance` comes with a `message` that says why. |
 | `search_help {q}` | Search Newsroom Floor's help desk for product questions. Use it instead of describing menus from memory. |
@@ -125,7 +125,7 @@ included, answers 403 `writer_seat`. A removed writer seat answers 403 `seat_gon
 | `search {q, web?}` | Library first, then the web. Costs 1 credit a search, and 1 more with the web. |
 | `add_web_result {url, token, save?, label?}` W | File a web hit as a source (returns ids usable in `cite_ids`). |
 | `push_source {url \| text \| file_b64, agree}` W | Submit a public URL (always try `url` first so the desk fetches it and attaches a signed `fetch_receipt`) or, when URL fetch fails or the person files their own material, `text` or `file_b64` + `name`. `agree` confirms the right to file it. Answers price first. |
-| `push_sources {items, agree}` W | Submit multiple URLs or operator-held sources in one batch; Newsroom Floor fetches each URL and signs its `fetch_receipt`. |
+| `push_sources {items, agree}` W | Submit multiple URLs or operator-held sources in one batch; Newsroom Floor fetches each URL and signs its `fetch_receipt`. Each item spends credits (~1 credit a page). |
 | `list_folders`, `read_folder {folder_id, q?}` | Fact folders and their facts (ids for `cite_ids`). |
 | `create_folder` W, `add_to_folder` W | Make a folder; put one fact in it. |
 | `list_feeds`, `add_feed {url}` W | The paper's own feeds. A feed on a site the paper has never read waits for a person's press. |
@@ -134,8 +134,8 @@ included, answers 403 `writer_seat`. A removed writer seat answers 403 `seat_gon
 
 | Tool | What it does |
 |---|---|
-| `list_story_leads {q?, include_covered?, include_duplicates?, sort?}` | Free. Drafts, `updates`, `leads` (with `independent_outlets`, `recency`, `duplicate_of_live`, `lead_score`), `nothing_to_do`, `write_limit`, `deepen_limit`. `q` searches across leads, drafts, updates, and `matching_stories`. |
-| `list_stories {state?, section?, q?, sort?, fields?, stats?, ...}` | Triage list with `words`, `sentences`, `independent_sources`, `signed`, and `held_by` per row, filters (`state`, `held_by`, `min_words`, `max_words`, `min_sources`, `signed`, `q`), sorts, `fields`, and aggregate `stats: true`. |
+| `list_story_leads {q?, include_covered?, include_duplicates?, sort?}` | Free. Drafts (with `cluster_id`, `cluster_size`), `updates`, `leads` (with `independent_outlets`, `recency`, `duplicate_of_live`, `lead_score`), `nothing_to_do`, `write_limit`, `deepen_limit`. `q` searches across leads, drafts, updates, and `matching_stories`. |
+| `list_stories {state?, section?, q?, sort?, fields?, stats?, ...}` | Triage list with `words`, `sentences`, `independent_sources`, `signed`, `held_by`, and draft `cluster_id`/`cluster_size` per row, filters (`state`, `held_by`, `min_words`, `max_words`, `min_sources`, `signed`, `q`), sorts, `fields`, and aggregate `stats: true`. |
 | `list_stops {day?}` | What did not reach the air on one UTC day and why. |
 | `list_held_stories {page?}` | Stories held because only one outlet carries them, ten a page: `count` is the whole list, `page` reads the next. |
 | `get_story {id}` | One story in full (accepts full id or unambiguous prefix). The "before" for every edit diff. |
@@ -152,6 +152,7 @@ included, answers 403 `writer_seat`. A removed writer seat answers 403 `seat_gon
 | `approve_stories` W | Approve waiting drafts (only if this sign-in has the sign-off right; otherwise ask_owner). |
 | `reject_draft {id \| ids \| filter, dry_run?, reason?}` W | Remove non-live drafts or off-air pieces (supports `filter` batch cleanup with `dry_run`). |
 | `archive_draft {id \| ids \| filter, dry_run?, reason?}` W | Bank stale-but-true drafts/off-air pieces as `'archived'` (supports `filter` batch cleanup with `dry_run`). |
+| `merge_stories {base, absorb, reason?, dry_run?}` W | Fold cited facts from 1 to 25 sibling drafts or off-air pieces (`absorb`, e.g. sharing a `cluster_id`) into `base` without shifting `base`'s footnotes, archiving the absorbed drafts. Always dry run first. |
 | `unpublish_story {id, reason?}` W | Take one story off air. |
 | `offline_by_filter {filter, reason, dry_run}` W | Take many off air. Always dry run first; the call without `dry_run` waits for a person's press. |
 | `tag_story {id, tags}` W | Replace tags. |

@@ -6,7 +6,7 @@ description: >
   "is this slop", "what should I fix". It reviews the whole paper, shows what is on air, what waits for
   approval and what changed, and proposes fixes for approval.
 metadata:
-  version: "0.7.7"
+  version: "0.7.8"
 ---
 
 # Review the paper
@@ -36,8 +36,9 @@ more for a small paper) and check their receipts, citations, and `fetch_receipt`
 - **Lane:** do the pieces stay on the paper's subjects and anchors? Drift by section?
 - **Quality:** repetition across pieces, filler, weak headlines and deks, notes about sources in the
   body, pieces too thin for their length, stale stories still leading.
-- **Desk health:** stuck drafts (`need: stuck`) and why, pieces waiting for a second source, paused
-  sections, sections with no recent pieces, writers with no pieces, feeds that add nothing.
+- **Desk health:** stuck drafts (`need: stuck`) and why, pieces waiting for a second source,
+  duplicate sibling drafts sharing a `cluster_id` (propose `merge_stories` with `dry_run: true`),
+  paused sections, sections with no recent pieces, writers with no pieces, feeds that add nothing.
 - **Look and reach:** template fit, nameplate, public or private, domain.
 - **Plan:** headroom against the plan's caps.
 

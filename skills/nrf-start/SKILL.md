@@ -6,7 +6,7 @@ description: >
   for a paper", "get me to a first front page", or is using Newsroom Floor for the first time. It takes
   a person from an idea or their own website to a first front page.
 metadata:
-  version: "0.7.7"
+  version: "0.7.8"
 ---
 
 # Start a paper
@@ -29,9 +29,9 @@ nothing yet. `$ARGUMENTS`, if present, is that idea or URL.
    only; a second paper is the person's own act, and the tool answers with the link to give them.
 4. If the paper exists, note what is already set up (`get_config`, `list_shelves`, `list_personas`,
    `list_feeds`, `list_stories`). Do not redo what is there; offer to improve it instead.
-5. Read `get_terms`. If the paper has not signed the harness agreement, no write runs: give the
-   person the `ask_owner` sentence and link as the house rules say, and wait. They sign it, never the
-   assistant.
+5. Read `get_terms`. If the harness agreement has not been signed for the account or paper, no write
+   runs: give the person the `ask_owner` sentence and link as the house rules say, and wait. Signing
+   once for their account covers every paper they administer; they sign it, never the assistant.
 6. Read `get_plan` so the proposal stays within the plan's caps (sections, articles per day).
 
 ## Step 2: Understand the paper
