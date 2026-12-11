@@ -8,7 +8,7 @@ description: >
   the port strike across three sections", "research the water rate hike and make it the lead",
   "add a sports section", "make the front page darker".
 metadata:
-  version: "0.7.8"
+  version: "0.7.9"
 ---
 
 # Run the desk
@@ -123,10 +123,9 @@ and `try_urls` for the look. For a plain-language look request, call `ask_templa
 its proposal before `apply_template_change`.
 
 ### The living daily digest and Picture of the Day
-Read the current configuration and live edition with `get_daily_digest` (free), show `before → after`
-(`set_daily_digest {..., dry_run: true}` first), apply on approval, and call `rebuild_daily_digest`
-when the operator asks to refresh today's 3-5 paragraph edition immediately. Console configuration page:
-`https://app.newsroomfloor.com/floor/<paper>/settings/digest`.
+The person sets the digest (its length, how stories are picked, who reads it, the newsletter) and the
+front's Picture of the Day link in the console:
+`https://app.newsroomfloor.com/floor/<paper>/settings/digest`. Give them the link when asked.
 
 ### Take something down
 `get_story`, show what goes off air and why, agree a reason, then `unpublish_story`; for many,

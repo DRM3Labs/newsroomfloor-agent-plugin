@@ -9,7 +9,7 @@ description: >
   answers. The /nrf-start, /nrf-brief, /nrf-desk, /nrf-review, /nrf-daily, /nrf-approve and
   /nrf-dashboard skills all build on it.
 metadata:
-  version: "0.7.8"
+  version: "0.7.9"
 ---
 
 # Newsroom Floor: house rules
@@ -139,7 +139,7 @@ short:
   when the request needs it.
 - **202 working** is not an error. The work continues and shows on the next look. Do not call the same
   tool again for the same thing in this session.
-- **202 staged**: Approval of agent operations (human-in-the-loop) holds sensitive writes for an admin's Approve on `/floor/{paper}/desk/pending/{id}` (takedowns by filter, writer order/policy changes, new source hosts, making the paper public, and all `KeyAct` sensitive operations including first-party witness reports, second sources, followed sites, domain/previewer/comment/video). Give the person the `ask_owner` sentence and link. Do not call again: the same call answers the same waiting change. It waits even after the person's yes in the chat, so say in the before-and-after which changes will wait for their press (the tool map, "Approval of agent operations").
+- **202 staged**: Approval of agent operations (human-in-the-loop) holds sensitive writes for an admin's Approve on `/floor/{paper}/desk/pending/{id}` (takedowns by filter, writer order/policy changes, new source hosts, making the paper public, and all `KeyAct` sensitive operations including first-party witness reports, second sources, followed sites, domain/previewer/comment). Give the person the `ask_owner` sentence and link. Do not call again: the same call answers the same waiting change. It waits even after the person's yes in the chat, so say in the before-and-after which changes will wait for their press (the tool map, "Approval of agent operations").
 - **403 capability** (for example on `harness_autonomous` or `signed_push`): only the person can change
   that, on the paper's Settings, Agents page. Relay the ask_owner sentence and link.
 - **402**: a plan cap or credits. Relay the number and the way up that the answer gives.
@@ -199,8 +199,7 @@ short:
   without outside sources.
 - **Pictures, video, ads and payouts are not on the connector at `https://newsroomfloor.com/mcp/claude`.**
   There the person sets them in the console at `https://app.newsroomfloor.com`. Say so in one sentence
-  when asked, with the link; never look for another way. On the full connector
-  (`https://newsroomfloor.com/mcp`) they are tools: trust the tool list.
+  when asked, with the link; never look for another way.
 - Stay on the paper's lane (its subjects and anchor words in `get_config`). Flag requests that fall
   outside it and offer to adjust the lane instead of drifting.
 

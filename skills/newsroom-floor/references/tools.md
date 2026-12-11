@@ -1,7 +1,7 @@
 # Newsroom Floor tool map
 
 The tools of the connector this plugin adds: `https://newsroomfloor.com/mcp/claude` in Claude, and
-`https://newsroomfloor.com/mcp` in other assistants, which carries these and a few more. The live tool
+`https://newsroomfloor.com/mcp` in other assistants. The live tool
 list and each tool's schema win over this file; `describe_tool` gives any tool's whole description, a page at a time.
 "W" marks a tool that writes and so needs the person's yes first (see `nrf-approve`).
 
@@ -74,7 +74,7 @@ from the tool's answer and does not ask for access to their domain account.
 | Tool | What it does |
 |---|---|
 | `get_config` / `set_config` W | Read / merge-change config: `nameplate`, `motto`, `news_prompt` (desk voice), `line` (`off`, `daily`, `weekly`), `lane` (the beat, below), daily volume, `layout`, `theme`, `sources`, `subscription`. Only the fields sent change. A change to `news_prompt`, `story_template`, `publish_policy: "auto"`, `approval_timeout.on_lapse: "send"`, the paywall off or `lane.anchor_required: false` waits for a person's press, and the whole call waits with it: send those fields in a call of their own. The picture, video and ad settings are set in the console. |
-| `get_daily_digest` / `set_daily_digest` W / `rebuild_daily_digest` W | Read or configure the paper's living daily digest (`/digest/YYYY-MM-DD`, `/today`, `/news-for-today`, `/og/digest/YYYY-MM-DD.jpg`) and front Picture of the Day clickthrough (`cover_link`), web reader access (`open`, `free_subscribers`, `paid_members`), subscriber newsletter mode (`all_subscribers`, `paid_members`, `off`), length (3-5 paragraphs), story picking (`coherent`, `top`, `all_today`, `max_stories`), and standing note (`prompt`). `rebuild_daily_digest` refreshes today's edition from live stories on air. |
+| The daily digest | The paper's living daily digest and the front's Picture of the Day link: the person sets them in the console at `https://app.newsroomfloor.com/floor/<paper>/settings/digest`. |
 | The beat: `set_config {lane: {subjects, about}}` W | What the paper covers. `subjects`: the names and words it owns (a company, a place, a field); `about`: one plain sentence. The paper takes only the facts on its lane, so set the lane first; `beats` (what the line goes looking for) and `description` (the public line under the nameplate) do not decide which facts it takes. `set_config`'s whole schema is long: send `describe_tool {name: "set_config"}` only for a field this map does not name. |
 | `create_desk` W | Start the person's first paper, from a sign-in that holds none. Takes a `name`, or a `website` to build from (`site_tie` first). A second paper is the person's own act: the tool answers with a sentence and a link to give them. |
 | `set_public` W | Make the paper public or private. Ask explicitly; this is a big step. Making it public waits for a person's press; making it private happens at once. |
@@ -163,9 +163,7 @@ included, answers 403 `writer_seat`. A removed writer seat answers 403 `seat_gon
 
 ## Approval of agent operations (changes that wait for a person)
 
-Sensitive writes do not run immediately when an agent or MCP key calls them: the four core gates (`offline_by_filter` without `dry_run`, `set_config` on standing orders/policies/outbound links, `add_feed` on a host the paper has never read, `set_public` making the paper public) plus all `KeyAct` sensitive operations (`file_report`, `add_second_source`, `follow_publication`, `add_previewer`, `add_domain`, `moderate_comment`, `set_comments_mode`, `rule_story_report`, `edit_story` videos, `set_youtube`, `upload_youtube`, `send_reader_offer`, `offer_to_carry`, `refund_booking`, and external links in places/staff/blocks/proposals). Each answers `staged: true` with `id`, `status: "waiting"`, `what`, and an `ask_owner` sentence linking directly to `/floor/{paper}/desk/pending/{id}`. Give the person the sentence and link, and wait. Do not retry while waiting (repeat calls return the same `id`; refusals lock for 24h with `409 change_refused`; unhandled requests lapse in 7 days). Read back (`get_config`, `list_feeds`, `list_stories`) after the person confirms they approved.
-
-Full-MCP booking and calendar tools (also documented in the Antigravity companion skills): `list_bookings`, `cancel_booking`, `refund_booking` (`dry_run: true` preview; keyed refunds route via `ask_owner`), `list_calendars`, and `set_calendar` (`role: "primary" | "busy" | "remove"`).
+Sensitive writes do not run immediately when an agent or MCP key calls them: the four core gates (`offline_by_filter` without `dry_run`, `set_config` on standing orders/policies/outbound links, `add_feed` on a host the paper has never read, `set_public` making the paper public) plus all `KeyAct` sensitive operations (`file_report`, `add_second_source`, `follow_publication`, `add_previewer`, `add_domain`, `moderate_comment`, `set_comments_mode`, `rule_story_report`, `offer_to_carry`, and external links in places/staff/blocks/proposals). Each answers `staged: true` with `id`, `status: "waiting"`, `what`, and an `ask_owner` sentence linking directly to `/floor/{paper}/desk/pending/{id}`. Give the person the sentence and link, and wait. Do not retry while waiting (repeat calls return the same `id`; refusals lock for 24h with `409 change_refused`; unhandled requests lapse in 7 days). Read back (`get_config`, `list_feeds`, `list_stories`) after the person confirms they approved.
 
 ## In the console, not on the `/mcp/claude` connector
 
@@ -173,8 +171,7 @@ Pictures (story pictures, portraits, the banner, the mark), video editions, ads 
 payouts and the paper's earnings, comments, reader lists, inviting people to seats, keys, the
 publishing setting (`harness_autonomous`, `signed_push`) and transferring a paper. The person does
 these at `https://app.newsroomfloor.com`. If asked, say so in one sentence with the link a tool
-returned (`get_floor` names each page), and stop. On the full connector (`https://newsroomfloor.com/mcp`)
-some of these are tools: trust the tool list.
+returned (`get_floor` names each page), and stop.
 
 ## The sign-in
 
