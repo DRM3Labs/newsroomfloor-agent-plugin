@@ -127,11 +127,9 @@ included, answers 403 `writer_seat`. A removed writer seat answers 403 `seat_gon
 | `add_web_result {url, token, save?, label?}` W | Probe & crawl a readable or unchecked web hit into the `"Added from the web"` Fact Folder (`done: forged` with `cite_ids`). Policy-blocked (`not_read`) hosts or `save: true` store a non-citable bookmark (`done: link_saved`). |
 | `push_source {url \| text \| file_b64, agree}` W | Distill a public URL (`link`), pasted/uploaded document (`document`), or refused-URL capture (`attested`) into a **Fact Folder** for immediate `cite_ids`. Answers price first; key pushes land `unreviewed`. |
 | `push_sources {items, agree}` W | Batch Fact Forge push into a **Fact Folder**; fetches each URL and signs `fetch_receipt` (~1 credit/page). |
-| `file_report {statement, source, witness_class, ...}` W | File a signed first-party **Witness Report** (`drm3.report-attestation/1`) into a **Fact Folder** (`202 staged` for agents/MCP → `/desk/pending/{id}`). One person's word: write it as their statement, never as a second independent source. |
 | `list_folders`, `read_folder {folder_id, q?}` | Fact Folders and their kept/attested/pushed facts (`cite_ids`). |
 | `create_folder` W, `add_to_folder` W | Make a Fact Folder; keep one fact from the News library in it. |
 | `list_feeds`, `add_feed {url}` W | Add an RSS/Atom feed or XML sitemap as this paper's own (read within minutes, then every 6 hours; only this paper reads it; no immediate `cite_id`; first items citable in about an hour). A new host stages `202` for admin approval. |
-| `watch_page`, `follow_publication` W | Track diffs (`watched_pages`) or show a 30-day headline widget (`followed_publications`). Strictly display-only and **never citable** without `push_source`. |
 
 ## Stories
 
@@ -163,7 +161,7 @@ included, answers 403 `writer_seat`. A removed writer seat answers 403 `seat_gon
 
 ## Approval of agent operations (changes that wait for a person)
 
-Sensitive writes do not run immediately when an agent or MCP key calls them: the four core gates (`offline_by_filter` without `dry_run`, `set_config` on standing orders/policies/outbound links, `add_feed` on a host the paper has never read, `set_public` making the paper public) plus all `KeyAct` sensitive operations (`file_report`, `add_second_source`, `follow_publication`, `add_previewer`, `add_domain`, `moderate_comment`, `set_comments_mode`, `rule_story_report`, `offer_to_carry`, and external links in places/staff/blocks/proposals). Each answers `staged: true` with `id`, `status: "waiting"`, `what`, and an `ask_owner` sentence linking directly to `/floor/{paper}/desk/pending/{id}`. Give the person the sentence and link, and wait. Do not retry while waiting (repeat calls return the same `id`; refusals lock for 24h with `409 change_refused`; unhandled requests lapse in 7 days). Read back (`get_config`, `list_feeds`, `list_stories`) after the person confirms they approved.
+Sensitive writes do not run immediately when an agent or MCP key calls them: the four core gates (`offline_by_filter` without `dry_run`, `set_config` on standing orders/policies/outbound links, `add_feed` on a host the paper has never read, `set_public` making the paper public) plus the other sensitive operations on this connector (`add_domain`, and external links in places, staff, blocks and proposals). Each answers `staged: true` with `id`, `status: "waiting"`, `what`, and an `ask_owner` sentence linking directly to `/floor/{paper}/desk/pending/{id}`. Give the person the sentence and link, and wait. Do not retry while waiting (repeat calls return the same `id`; refusals lock for 24h with `409 change_refused`; unhandled requests lapse in 7 days). Read back (`get_config`, `list_feeds`, `list_stories`) after the person confirms they approved.
 
 ## In the console, not on the `/mcp/claude` connector
 

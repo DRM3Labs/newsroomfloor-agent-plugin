@@ -6,7 +6,7 @@ description: >
   for a paper", "get me to a first front page", or is using Newsroom Floor for the first time. It takes
   a person from an idea or their own website to a first front page.
 metadata:
-  version: "0.7.9"
+  version: "0.7.10"
 ---
 
 # Start a paper
