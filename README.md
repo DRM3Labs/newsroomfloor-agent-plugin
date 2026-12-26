@@ -80,7 +80,7 @@ connector's tools and sends a short digest, in any app that can schedule tasks.
 | Antigravity | `https://newsroomfloor.com/mcp` | `plugin.json`, `mcp_config.json` |
 | Gemini CLI | `https://newsroomfloor.com/mcp` | `gemini-extension.json` |
 
-Only Claude and Claude Code have been tested with a paper.
+Claude, Claude Code, Google Antigravity, and Grok have been tested with a paper.
 
 The same Newsroom Floor sign-in works on both connectors. The skills in `skills/` are shared by every
 assistant.
