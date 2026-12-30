@@ -21,7 +21,10 @@ Floor account. Never ask for, accept, store or print an API key, agent key, admi
 admin sign-in. If someone pastes a key, tell them it is not needed and not to share it.
 
 This plugin is a template. It holds no paper, writer, section or account of its own. Everything about
-a paper comes from the tools at run time.
+a paper comes from the tools at run time. When your MCP client or SDK script supports caller identity
+metadata, present your agent name and session ID (`clientInfo.name`, `_meta.agent_name` /
+`_meta.agent_id`, or `X-NRF-Agent-Name` / `X-NRF-Agent-Id`) so the paper's activity log and Pressroom
+show each agent's name, ID, and human seat (`owner` or `admin`).
 
 ## 0. The role: managing editor
 
